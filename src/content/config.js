@@ -18,4 +18,11 @@ const transcripts = defineCollection({
   schema: z.object({ episode: z.string() }),
 });
 
-export const collections = { blog, transcripts };
+// Drop a file here named after an episode slug to publish its show notes.
+// Times link with ?t=<seconds>, e.g. [12:41](?t=761).
+const shownotes = defineCollection({
+  type: 'content',
+  schema: z.object({ episode: z.string() }),
+});
+
+export const collections = { blog, transcripts, shownotes };

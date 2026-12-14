@@ -13,6 +13,9 @@ const { ep } = Astro.props;
 const transcripts = await getCollection('transcripts');
 const transcript = transcripts.find((t) => t.data.episode === ep.slug);
 const Transcript = transcript ? (await transcript.render()).Content : null;
+const allNotes = await getCollection('shownotes');
+const notes = allNotes.find((n) => n.data.episode === ep.slug);
+const ShowNotes = notes ? (await notes.render()).Content : null;
 ---
 <Base title={ep.title} description={ep.summary.slice(0, 180)} image={ep.image || '/img/cover.jpg'} page="episodes">
   <article class="hero">
@@ -24,6 +27,13 @@ const Transcript = transcript ? (await transcript.render()).Content : null;
       <Player episode={ep} />
       <div class="section-head tight"><h6>About this one</h6><span class="rule"></span></div>
       <div class="prose" set:html={ep.html} />
+
+      {ShowNotes && (
+        <section class="shownotes">
+          <div class="section-head tight"><h6>Show notes</h6><span class="rule"></span><span class="muted tiny">Times are links</span></div>
+          <div class="prose"><ShowNotes /></div>
+        </section>
+      )}
 
       {Transcript && (
         <details class="transcript">

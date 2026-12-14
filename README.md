@@ -40,6 +40,7 @@ The build fetches the live feed, so you need to be online.
 | Topic list with timestamps | The `podcast:chapters` JSON attached to each episode | You, when you upload the chapter file to Podbean |
 | Blog posts | Markdown in `src/content/blog/` | You, in the GitHub web editor |
 | Transcripts | Markdown in `src/content/transcripts/` | Optional, later |
+| Show notes | Markdown in `src/content/shownotes/` | Optional, per episode |
 | Host bios and photos | `src/pages/about.astro`, `public/img/` | You |
 
 ### Publishing an episode
@@ -64,6 +65,12 @@ Write here.
 ```
 
 Commit it. That's the whole process — you can do it at github.com without cloning.
+
+### Adding show notes
+
+Create `src/content/shownotes/<episode-slug>.md` with front matter
+`episode: <episode-slug>`. They show under the episode description. Link a time
+with `?t=<seconds>`, e.g. `### [12:41](?t=761) A topic`, and it plays from there.
 
 ### Adding a transcript
 
