@@ -44,7 +44,7 @@ const ShowNotes = notes ? (await notes.render()).Content : null;
     </div>
 
     <aside class="hero-side">
-      <img class="cover" src={ep.image || '/img/cover.jpg'} alt="">
+      <img class="cover" src={ep.image || '/img/cover.jpg'} alt={'Cover art for ' + ep.title}>
       <div class="subscribe">
         <a class="btn btn-secondary btn-block" href={ep.podbeanUrl}>Open on Podbean</a>
         <a class="btn btn-ghost" href="/episodes/">← All episodes</a>

@@ -1,0 +1,58 @@
+---
+// Where We Eat. One entry per place, from src/data/places.json. An entry shows
+// once its episode is in the feed and it is not marked pending.
+import Base from '../layouts/Base.astro';
+import { getShow } from '../lib/feed.js';
+import places from '../data/places.json';
+
+const show = await getShow();
+const bySlug = new Map(show.episodes.map((ep) => [ep.slug, ep]));
+
+const entries = places
+  .filter((p) => !p.pending && bySlug.has(p.episode))
+  .map((p) => {
+    const ep = bySlug.get(p.episode);
+    return { ...p, ep, href: '/episodes/' + ep.slug + '/?t=' + p.seconds };
+  })
+  .sort((a, b) => b.ep.date - a.ep.date);
+---
+<Base title="Where We Eat" description="The restaurants where we eat before we hit record, what we ordered, and what we thought." page="eat">
+  <section class="pad places">
+    <h1>Where We Eat</h1>
+    <p class="lead">Lately our episodes start with dinner out in the Chicago suburbs. Here's where we went, what we ordered, and what we thought.</p>
+
+    {entries.length === 0 && <p class="muted">The first write up is on its way.</p>}
+
+    {entries.map((p) => (
+      <article class="place">
+        <div class="kicker"><span>{p.kind} · {p.town}</span></div>
+        <h2>{p.name}</h2>
+        <p class="place-links">
+          <a href={p.href}>Episode {p.ep.number}: {p.ep.title}</a>
+          <span class="muted">·</span>
+          <a href={p.url}>Their website</a>
+        </p>
+        <p class="muted small">{p.address}</p>
+        {p.intro && <p class="prose">{p.intro}</p>}
+
+        {p.ordered.length > 0 && (
+          <>
+            <h3>What we ordered</h3>
+            <ul class="place-list">
+              {p.ordered.map((o) => <li><strong>{o.who}:</strong> {o.what}</li>)}
+            </ul>
+          </>
+        )}
+
+        {p.verdicts.length > 0 && (
+          <>
+            <h3>What we thought</h3>
+            <ul class="place-list">
+              {p.verdicts.map((v) => <li><strong>{v.who}:</strong> "{v.said}"</li>)}
+            </ul>
+          </>
+        )}
+      </article>
+    ))}
+  </section>
+</Base>
