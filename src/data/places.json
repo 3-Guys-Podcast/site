@@ -9,18 +9,48 @@
     "seconds": 142,
     "intro": "Pepper picked it for the Christmas decorations, and it delivered: a Christmas tree in the back that looked like it had blown up, and a pig head wearing lights. Everybody joined the Clean Plate Club but one, and she was saving it for tomorrow.",
     "ordered": [
-      { "who": "Pepper", "what": "The burger, with pickled shallots and an aioli" },
-      { "who": "Nick", "what": "Short ribs on mashed potatoes, falling off the bone" },
-      { "who": "Clint", "what": "A 10 ounce prime rib with garlic potatoes and Brussels sprouts" },
-      { "who": "Chris", "what": "The prime rib sandwich with horseradish crema" },
-      { "who": "Summer", "what": "The Reuben" }
+      {
+        "who": "Pepper",
+        "what": "The burger, with pickled shallots and an aioli"
+      },
+      {
+        "who": "Nick",
+        "what": "Short ribs on mashed potatoes, falling off the bone"
+      },
+      {
+        "who": "Clint",
+        "what": "A 10 ounce prime rib with garlic potatoes and Brussels sprouts"
+      },
+      {
+        "who": "Chris",
+        "what": "The prime rib sandwich with horseradish crema"
+      },
+      {
+        "who": "Summer",
+        "what": "The Reuben"
+      }
     ],
     "verdicts": [
-      { "who": "Pepper", "said": "Food was really good. They did a great job." },
-      { "who": "Nick", "said": "Excellent." },
-      { "who": "Clint", "said": "Very good. The sides were fantastic." },
-      { "who": "Chris", "said": "Really good." },
-      { "who": "Summer", "said": "Pretty great." }
+      {
+        "who": "Pepper",
+        "said": "Food was really good. They did a great job."
+      },
+      {
+        "who": "Nick",
+        "said": "Excellent."
+      },
+      {
+        "who": "Clint",
+        "said": "Very good. The sides were fantastic."
+      },
+      {
+        "who": "Chris",
+        "said": "Really good."
+      },
+      {
+        "who": "Summer",
+        "said": "Pretty great."
+      }
     ],
     "pending": false
   },
@@ -32,10 +62,23 @@
     "url": "https://www.phothienkitchen.com/",
     "episode": "its-not-the-size-of-the-typewriter",
     "seconds": 26,
-    "intro": "",
-    "ordered": [],
+    "intro": "One of our best meals of all time.",
+    "ordered": [
+      {
+        "who": "Shared",
+        "what": "Chicken Spring Rolls"
+      },
+      {
+        "who": "Chris",
+        "what": "Bun Bo Hue, a spicy beef and pork noodle soup"
+      },
+      {
+        "who": "Clint and Nick",
+        "what": "Pho Dac Biet"
+      }
+    ],
     "verdicts": [],
-    "pending": true
+    "pending": false
   },
   {
     "name": "Arthouse",
@@ -45,10 +88,36 @@
     "url": "https://www.arthouseaurora.com/",
     "episode": "ice-cream-high",
     "seconds": 169,
-    "intro": "",
-    "ordered": [],
-    "verdicts": [],
-    "pending": true
+    "intro": "Dinner in downtown Aurora before Episode 6, and every plate came back clean.",
+    "ordered": [
+      {
+        "who": "Shared",
+        "what": "Bang Bang Shrimp and the Fried Rice Balls"
+      },
+      {
+        "who": "Chris",
+        "what": "The Steakhouse Burger"
+      },
+      {
+        "who": "Clint",
+        "what": "The Arthouse Burger"
+      },
+      {
+        "who": "Nick",
+        "what": "The Bison Burger"
+      }
+    ],
+    "verdicts": [
+      {
+        "who": "Starters",
+        "said": "Both amazing."
+      },
+      {
+        "who": "Chris",
+        "said": "The peppercorn crust and hollandaise made this absolutely fire!"
+      }
+    ],
+    "pending": false
   },
   {
     "name": "Charlie's Creamery",
@@ -62,5 +131,18 @@
     "ordered": [],
     "verdicts": [],
     "pending": true
+  },
+  {
+    "name": "Shahirizada",
+    "town": "Naperville",
+    "address": "3124 S Route 59, Suite 158, Naperville, IL",
+    "kind": "Uzbek",
+    "url": "",
+    "episode": "hows-the-baby-business",
+    "seconds": 31,
+    "intro": "Great food. Not our favorite, but really good.",
+    "ordered": [],
+    "verdicts": [],
+    "pending": false
   }
 ]

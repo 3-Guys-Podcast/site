@@ -29,8 +29,8 @@ const entries = places
         <h2>{p.name}</h2>
         <p class="place-links">
           <a href={p.href}>Episode {p.ep.number}: {p.ep.title}</a>
-          <span class="muted">·</span>
-          <a href={p.url}>Their website</a>
+          {p.url && <span class="muted">·</span>}
+          {p.url && <a href={p.url}>Their website</a>}
         </p>
         <p class="muted small">{p.address}</p>
         {p.intro && <p class="prose">{p.intro}</p>}
