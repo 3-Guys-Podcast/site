@@ -4,7 +4,7 @@ episode: does-dad-know
 
 ### [0:27](?t=27) Dinner at Allegory, and a slang lesson
 
-- We ate at Allegory in downtown Naperville, a farm to table place. Pepper picked it for the Christmas decorations, pig head included.
+- We ate at [Allegory](https://allegorynaperville.com/) in downtown Naperville, a farm to table place. Pepper picked it for the Christmas decorations, pig head included. What everyone ordered is on [Where We Eat](/where-we-eat/).
 - Summer explains "chud" and "unk" to the old guys. Chris accepts the title of Grandpa Unk.
 - Clint Googles "chud" on air and finds [*C.H.U.D.*](https://en.wikipedia.org/wiki/C.H.U.D.), the 1984 horror movie about Cannibalistic Humanoid Underground Dwellers. He read it right.
 
