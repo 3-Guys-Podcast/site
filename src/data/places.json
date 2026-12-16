@@ -62,7 +62,7 @@
     "url": "https://www.phothienkitchen.com/",
     "episode": "its-not-the-size-of-the-typewriter",
     "seconds": 26,
-    "intro": "One of our best meals of all time.",
+    "intro": "One of the best meals we have ever had together. Big bowls of noodle soup, then back to the basement with Tom and his very big typewriter.",
     "ordered": [
       {
         "who": "Shared",
@@ -88,7 +88,7 @@
     "url": "https://www.arthouseaurora.com/",
     "episode": "ice-cream-high",
     "seconds": 169,
-    "intro": "Dinner in downtown Aurora before Episode 6, and every plate came back clean.",
+    "intro": "Downtown Aurora, right before Episode 6. We split the Bang Bang Shrimp and the Fried Rice Balls and both were gone fast. Then three burgers and three clean plates.",
     "ordered": [
       {
         "who": "Shared",
@@ -109,12 +109,8 @@
     ],
     "verdicts": [
       {
-        "who": "Starters",
-        "said": "Both amazing."
-      },
-      {
         "who": "Chris",
-        "said": "The peppercorn crust and hollandaise made this absolutely fire!"
+        "said": "The peppercorn crust and the hollandaise made the Steakhouse Burger absolutely fire."
       }
     ],
     "pending": false
@@ -127,7 +123,7 @@
     "url": "https://www.charliescreamery.com/",
     "episode": "ice-cream-high",
     "seconds": 169,
-    "intro": "Dessert after Arthouse. We all just got different scoops, and it goes in our top five homemade ice creams.",
+    "intro": "Dessert was just around the corner from Arthouse. Everyone went their own way on scoops, and it landed in our top five homemade ice creams. That is a list we take very seriously.",
     "ordered": [],
     "verdicts": [],
     "pending": false
@@ -140,7 +136,7 @@
     "url": "",
     "episode": "hows-the-baby-business",
     "seconds": 31,
-    "intro": "Great food. Not our favorite, but really good.",
+    "intro": "Our homework that month was to eat somewhere we would never pick on our own, and this Uzbek spot on Route 59 made it easy. Great food, generous plates, and flavors none of us cook at home. If you have never tried Central Asian food, start here.",
     "ordered": [],
     "verdicts": [],
     "pending": false
