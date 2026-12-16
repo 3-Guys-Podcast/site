@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Player from '../../components/Player.astro';
-import { getShow } from '../../lib/feed.js';
+import { getShow, isoDay } from '../../lib/feed.js';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -23,7 +23,7 @@ const jsonld = {
   '@type': 'PodcastEpisode',
   name: ep.title,
   url: new URL('/episodes/' + ep.slug + '/', site).href,
-  datePublished: ep.date.toISOString().slice(0, 10),
+  datePublished: isoDay(ep.date),
   description: ep.summary.length > 300 ? ep.summary.slice(0, 300).replace(/\s+\S*$/, '') + '…' : ep.summary,
   episodeNumber: ep.number,
   image: ep.image || new URL('/img/cover.jpg', site).href,

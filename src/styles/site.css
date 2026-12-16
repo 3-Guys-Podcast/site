@@ -165,13 +165,34 @@ h1 a:hover { color: var(--color-accent-200); }
 .homework-invite { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--color-divider); font-size: 14px; }
 .homework-invite a { color: var(--color-accent-300); white-space: nowrap; }
 
-/* Home: Start here, three hand-picked moments for a first-time listener. */
+/* Home: Start here, a three-track listening list for a first-time listener. */
 .start-here { scroll-margin-top: var(--space-6); }
-.start-lead { margin: 0 0 var(--space-6); opacity: 0.85; }
-.start-card .card-body { font-size: 14px; max-width: none; color: inherit; }
-.start-go { margin-top: auto; padding-top: var(--space-3); color: var(--color-accent-300); font-weight: 600; font-size: 14px; }
-.start-card:hover .start-go { color: var(--color-accent-200); }
+.start-title { font-size: 28px; margin: 0 0 var(--space-2); color: var(--color-accent-200); }
+.start-lead { margin: 0 0 var(--space-4); opacity: 0.85; }
+.home-new { display: inline-flex; align-items: center; margin-top: var(--space-3); color: var(--color-accent-300); font-weight: 600; text-decoration: none; }
+.home-new:hover { color: var(--color-accent-200); }
+.tracks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-divider); }
+.tracks li { border-bottom: 1px solid var(--color-divider); }
+.track { display: flex; align-items: baseline; gap: var(--space-6); padding: var(--space-4) 0; text-decoration: none; color: inherit; }
+.track-text { flex: 1; min-width: 0; }
+.track-title { font-size: 17px; font-weight: 600; }
+.track-sep, .track-hook { color: var(--color-neutral-400); font-size: 15px; }
+.track-go { flex: none; color: var(--color-accent-300); font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track:hover .track-title, .track:hover .track-go { color: var(--color-accent-200); }
+
+/* Home: Earlier episodes, three plain rows; the archive has the rest. */
+.earlier { border-top: 1px solid var(--color-divider); }
+.earlier .ep-row { padding: var(--space-4) 0; }
+.earlier .ep-row .t { margin: 0; }
+@media (max-width: 900px) {
+  .earlier .ep-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .earlier .ep-row > .muted:not(.r) { display: none; }
+  .earlier .ep-row .r { display: inline; }
+}
 @media (max-width: 680px) {
-  .start-go { min-height: 44px; display: inline-flex; align-items: center; }
+  .home-hero .hero-side { display: none; }
+  .track { flex-direction: column; gap: var(--space-2); min-height: 44px; }
+  .track-sep { display: none; }
+  .track-hook { display: block; margin-top: 2px; }
   .home-new { min-height: 44px; }
 }

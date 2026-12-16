@@ -18,7 +18,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
       <div class="cards">
         {posts.map((p) => (
           <a class="card elev-sm" href={'/blog/' + p.slug + '/'}>
-            <span class="card-kicker">{p.data.date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+            <span class="card-kicker">{p.data.date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</span>
             <span class="card-title">{p.data.title}</span>
             <p class="card-body">{p.data.summary}</p>
           </a>

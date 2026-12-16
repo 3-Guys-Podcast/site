@@ -16,8 +16,14 @@ export function fmtTime(sec) {
   return (h ? h + ':' : '') + mm + ':' + String(s).padStart(2, '0');
 }
 
+// Episodes are released on Chicago time; the site is built on a UTC machine,
+// so the zone is fixed here or an evening release shows the next day's date.
+export const SHOW_TZ = 'America/Chicago';
 export function fmtDate(d) {
-  return new Date(d).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(d).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: SHOW_TZ });
+}
+export function isoDay(d) {
+  return new Date(d).toLocaleDateString('en-CA', { timeZone: SHOW_TZ });
 }
 
 // itunes:duration may be seconds ("7380") or "HH:MM:SS".

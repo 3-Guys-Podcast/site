@@ -8,13 +8,14 @@ import { getShow } from '../lib/feed.js';
 import { getTapes } from '../lib/tapes.js';
 import { getCollection } from 'astro:content';
 import places from '../data/places.json';
+import teasers from '../data/teasers.json';
 
 const show = await getShow();
 const [latest, ...earlier] = show.episodes;
 const bySlug = new Map(show.episodes.map((ep) => [ep.slug, ep]));
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
-const teaser = clip(latest.summary, 240);
+const teaser = teasers[latest.slug] || clip(latest.summary, 240);
 
 const place = places
   .filter((p) => !p.pending && bySlug.has(p.episode))
@@ -32,13 +33,13 @@ const clock = (t) => {
 const startHere = [
   { slug: 'its-not-the-size-of-the-typewriter', at: 964,
     title: 'Clint gave him the sheet music in fourth grade',
-    hook: 'Tom grew up to become a jazz pianist and music teacher. Years later, he and Clint play "The Wreck of the Edmund Fitzgerald" together in the basement.' },
+    hook: 'Years later, Tom and Clint play it together.' },
   { slug: 'the-homework-episode', at: 4500,
     title: 'A hundred lives. Gift or sentence?',
-    hook: 'We gave ourselves homework on Buddhism. Somehow that turned into a question for the whole table: if you had to live a hundred lives, would you want to?' },
+    hook: 'One question from our Buddhism homework.' },
   { slug: 'does-dad-know', at: 2061,
     title: 'You get to ban one Christmas song',
-    hook: '"The Twelve Days of Christmas" is in trouble. Then Clint brings in the gospel remix.' },
+    hook: 'Then Clint brings in the gospel remix.' },
 ].filter((m) => bySlug.has(m.slug)).map((m) => ({ ...m, ep: bySlug.get(m.slug) }));
 
 const post = (await getCollection('blog', ({ data }) => !data.draft))
@@ -65,6 +66,7 @@ const jsonld = {
     <div class="hero-main">
       <h1 class="home-title">3 Guys in a Basement</h1>
       <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
+      {startHere.length > 0 && <a class="home-new" href="#start-here">New here? Start here ↓</a>}
       <article class="latest card elev-sm">
         <span class="card-kicker">Latest · Episode {latest.num} · {latest.dateLabel} · {latest.duration}</span>
         <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
@@ -77,7 +79,6 @@ const jsonld = {
         <a class="btn btn-secondary" href="https://podcasts.apple.com/us/podcast/3-guys-in-a-basement/id1896705002">Apple Podcasts</a>
         <a class="btn btn-secondary" href="https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy">Spotify</a>
         <a class="btn btn-ghost" href={show.link}>Every other app →</a>
-        {startHere.length > 0 && <a class="btn btn-ghost home-new" href="#start-here">New here? Start here ↓</a>}
       </div>
     </div>
     <aside class="hero-side">
@@ -87,19 +88,18 @@ const jsonld = {
 
   {startHere.length > 0 && (
     <section class="pad start-here" id="start-here">
-      <div class="section-head">
-        <h6>Start here</h6><span class="rule"></span>
-      </div>
+      <h2 class="start-title">Start here</h2>
       <p class="start-lead">Three moments from the show. Pick one and jump right in.</p>
-      <div class="cards">
+      <ol class="tracks">
         {startHere.map((m) => (
-          <a class="card elev-sm start-card" href={'/episodes/' + m.slug + '/?t=' + m.at}>
-            <span class="card-kicker">Episode {Number(m.ep.num)} · {m.ep.title}</span>
-            <span class="card-title">{m.title}</span>
-            <p class="card-body">{m.hook}</p>
-            <span class="start-go">Listen from {clock(m.at)} →</span>
-          </a>
+          <li>
+            <a class="track" href={'/episodes/' + m.slug + '/?t=' + m.at}>
+              <span class="track-text"><span class="track-title">{m.title}</span> <span class="track-sep">·</span> <span class="track-hook">{m.hook}</span></span>
+              <span class="track-go">Listen from {clock(m.at)}</span>
+            </a>
+          </li>
         ))}
+      </ol>
       </div>
     </section>
   )}
@@ -128,7 +128,7 @@ const jsonld = {
           <span class="card-kicker">From the blog</span>
           <span class="card-title">{post.data.title}</span>
           <p class="card-body">{post.data.summary}</p>
-          <span class="card-meta">{post.data.date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+          <span class="card-meta">{post.data.date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</span>
         </a>
       )}
     </div>
@@ -139,13 +139,13 @@ const jsonld = {
       <h6>Earlier episodes</h6><span class="rule"></span>
       <a class="btn btn-ghost" href="/episodes/">All episodes →</a>
     </div>
-    <div class="cards">
-      {earlier.slice(0, 6).map((ep) => (
-        <a class="card elev-sm" href={'/episodes/' + ep.slug + '/'}>
-          <span class="card-kicker">{ep.num} · {ep.dateLabel}</span>
-          <span class="card-title">{ep.title}</span>
-          <p class="card-body">{clip(ep.summary, 150)}</p>
-          <span class="card-meta">{ep.duration} · {ep.chapterNote}</span>
+    <div class="earlier">
+      {earlier.slice(0, 3).map((ep) => (
+        <a class="ep-row" href={'/episodes/' + ep.slug + '/'}>
+          <span class="n">{ep.num}</span>
+          <span class="t">{ep.title}</span>
+          <span class="muted">{ep.dateLabel}</span>
+          <span class="muted r">{ep.duration}</span>
         </a>
       ))}
     </div>
