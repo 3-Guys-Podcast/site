@@ -35,6 +35,11 @@ const jsonld = {
   description: show.description,
   image: new URL('/img/cover.jpg', site).href,
   webFeed: 'https://feed.podbean.com/ThreeGuysBasement/feed.xml',
+  sameAs: [
+    'https://podcasts.apple.com/us/podcast/3-guys-in-a-basement/id1896705002',
+    'https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy',
+    'https://ThreeGuysBasement.podbean.com',
+  ],
 };
 ---
 <Base title="" description={show.description} page="home" jsonld={jsonld}>
@@ -43,9 +48,9 @@ const jsonld = {
       <h1 class="home-title">3 Guys in a Basement</h1>
       <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
       <div class="home-subscribe">
-        <a class="btn btn-primary" href={show.link}>Apple Podcasts</a>
-        <a class="btn btn-primary" href={show.link}>Spotify</a>
-        <a class="btn btn-ghost" href="https://feed.podbean.com/ThreeGuysBasement/feed.xml">RSS, and every other app →</a>
+        <a class="btn btn-primary" href="https://podcasts.apple.com/us/podcast/3-guys-in-a-basement/id1896705002">Apple Podcasts</a>
+        <a class="btn btn-primary" href="https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy">Spotify</a>
+        <a class="btn btn-ghost" href={show.link}>Every other app →</a>
       </div>
     </div>
     <aside class="hero-side">
