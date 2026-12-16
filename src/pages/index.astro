@@ -1,10 +1,31 @@
 ---
+// Home: the front door for the show. Who we are first, the latest episode as
+// one compact block (the full description and chapters live on its own page),
+// then doorways into the rest of the site.
 import Base from '../layouts/Base.astro';
 import Player from '../components/Player.astro';
 import { getShow } from '../lib/feed.js';
+import { getTapes } from '../lib/tapes.js';
+import { getCollection } from 'astro:content';
+import places from '../data/places.json';
 
 const show = await getShow();
 const [latest, ...earlier] = show.episodes;
+const bySlug = new Map(show.episodes.map((ep) => [ep.slug, ep]));
+
+const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
+const teaser = clip(latest.summary, 240);
+
+const place = places
+  .filter((p) => !p.pending && bySlug.has(p.episode))
+  .map((p) => ({ ...p, ep: bySlug.get(p.episode) }))
+  .sort((a, b) => b.ep.date - a.ep.date)[0];
+
+const tape = (await getTapes())[0];
+
+const post = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date - a.data.date)[0];
+
 const site = Astro.site ? Astro.site.href : 'https://3guys.chat/';
 const jsonld = {
   '@context': 'https://schema.org',
@@ -17,44 +38,84 @@ const jsonld = {
 };
 ---
 <Base title="" description={show.description} page="home" jsonld={jsonld}>
-  <section class="hero">
+  <section class="hero home-hero">
     <div class="hero-main">
-      <h1 class="show-name">3 Guys in a Basement</h1>
-      <div class="kicker">
-        <span>Latest</span><span class="rule"></span>
-        <span class="muted">Episode {latest.num} · {latest.dateLabel} · {latest.duration}</span>
-      </div>
-      <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
-      <div class="prose" set:html={latest.html} />
-      <Player episode={latest} />
-    </div>
-
-    <aside class="hero-side">
-      <img class="cover" src="/img/cover.jpg" alt="3 Guys in a Basement cover art">
-      <div class="subscribe">
-        <a class="btn btn-primary btn-block" href={show.link}>Apple Podcasts</a>
-        <a class="btn btn-primary btn-block" href={show.link}>Spotify</a>
+      <h1 class="home-title">3 Guys in a Basement</h1>
+      <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
+      <div class="home-subscribe">
+        <a class="btn btn-primary" href={show.link}>Apple Podcasts</a>
+        <a class="btn btn-primary" href={show.link}>Spotify</a>
         <a class="btn btn-ghost" href="https://feed.podbean.com/ThreeGuysBasement/feed.xml">RSS, and every other app →</a>
       </div>
+    </div>
+    <aside class="hero-side">
+      <img class="cover" src="/img/cover.jpg" alt="3 Guys in a Basement cover art">
     </aside>
   </section>
 
-  <section class="band"><p>{show.description}</p></section>
+  <section class="pad">
+    <div class="section-head">
+      <h6>Latest episode</h6><span class="rule"></span>
+    </div>
+    <article class="latest card elev-sm">
+      <span class="card-kicker">Episode {latest.num} · {latest.dateLabel} · {latest.duration}</span>
+      <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
+      <p class="latest-teaser">{teaser}</p>
+      <Player episode={{ ...latest, chapters: [] }} />
+      <a class="btn btn-secondary latest-more" href={'/episodes/' + latest.slug + '/'}>Show notes and chapters →</a>
+    </article>
+  </section>
+
+  <section class="band home-doors">
+    <h6>Around the basement</h6>
+    <div class="cards">
+      {place && (
+        <a class="card elev-sm" href="/where-we-eat/">
+          <span class="card-kicker">Where We Eat</span>
+          <span class="card-title">{place.name}</span>
+          <p class="card-body">{clip(place.intro, 140)}</p>
+          <span class="card-meta">{place.kind} · {place.town}</span>
+        </a>
+      )}
+      {tape && (
+        <a class="card elev-sm" href="/basement-tapes/">
+          <span class="card-kicker">Basement Tapes</span>
+          <span class="card-title">{tape.song}</span>
+          <p class="card-body">{tape.artist}{tape.pickedBy ? ', picked by ' + tape.pickedBy : ''}. Every record that has come up on the show, and the moment it did.</p>
+          <span class="card-meta">Episode {tape.episodeNum}</span>
+        </a>
+      )}
+      {post && (
+        <a class="card elev-sm" href={'/blog/' + post.slug + '/'}>
+          <span class="card-kicker">From the blog</span>
+          <span class="card-title">{post.data.title}</span>
+          <p class="card-body">{post.data.summary}</p>
+          <span class="card-meta">{post.data.date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+        </a>
+      )}
+    </div>
+  </section>
 
   <section class="pad">
     <div class="section-head">
-      <h6>Earlier</h6><span class="rule"></span>
+      <h6>Earlier episodes</h6><span class="rule"></span>
       <a class="btn btn-ghost" href="/episodes/">All episodes →</a>
     </div>
     <div class="cards">
-      {earlier.map((ep) => (
+      {earlier.slice(0, 6).map((ep) => (
         <a class="card elev-sm" href={'/episodes/' + ep.slug + '/'}>
           <span class="card-kicker">{ep.num} · {ep.dateLabel}</span>
           <span class="card-title">{ep.title}</span>
-          <p class="card-body">{ep.summary.slice(0, 150)}…</p>
+          <p class="card-body">{clip(ep.summary, 150)}</p>
           <span class="card-meta">{ep.duration} · {ep.chapterNote}</span>
         </a>
       ))}
     </div>
+  </section>
+
+  <section class="band home-submit">
+    <h6>Give us homework</h6>
+    <p>Every episode ends with an assignment we give ourselves. Send us one, or a question for the table, and we might take it on.</p>
+    <a class="btn btn-primary" href="/submit/">Send us one →</a>
   </section>
 </Base>
