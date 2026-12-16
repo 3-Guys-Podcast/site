@@ -5,15 +5,26 @@ import { getShow } from '../lib/feed.js';
 
 const show = await getShow();
 const [latest, ...earlier] = show.episodes;
+const site = Astro.site ? Astro.site.href : 'https://3guys.chat/';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastSeries',
+  name: '3 Guys in a Basement',
+  url: site,
+  description: show.description,
+  image: new URL('/img/cover.jpg', site).href,
+  webFeed: 'https://feed.podbean.com/ThreeGuysBasement/feed.xml',
+};
 ---
-<Base title="" description={show.description} page="home">
+<Base title="" description={show.description} page="home" jsonld={jsonld}>
   <section class="hero">
     <div class="hero-main">
+      <h1 class="show-name">3 Guys in a Basement</h1>
       <div class="kicker">
         <span>Latest</span><span class="rule"></span>
         <span class="muted">Episode {latest.num} · {latest.dateLabel} · {latest.duration}</span>
       </div>
-      <h1><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h1>
+      <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
       <div class="prose" set:html={latest.html} />
       <Player episode={latest} />
     </div>

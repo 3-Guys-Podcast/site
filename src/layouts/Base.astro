@@ -6,7 +6,7 @@ import '../styles/miniplayer.css';
 import { ViewTransitions as ClientRouter } from 'astro:transitions';
 import MiniPlayer from '../components/MiniPlayer.astro';
 
-const { title, description, image = '/img/cover.jpg', page = '' } = Astro.props;
+const { title, description, image = '/img/cover.jpg', page = '', jsonld = null } = Astro.props;
 const site = '3 Guys in a Basement';
 const full = title ? title + ' — ' + site : site;
 const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
@@ -35,6 +35,7 @@ const nav = [
   <meta property="og:image" content={new URL(image, Astro.site || url).href}>
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <!-- Cloudflare Web Analytics: cookieless, no banner needed. -->

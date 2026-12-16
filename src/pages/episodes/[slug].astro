@@ -16,8 +16,23 @@ const Transcript = transcript ? (await transcript.render()).Content : null;
 const allNotes = await getCollection('shownotes');
 const notes = allNotes.find((n) => n.data.episode === ep.slug);
 const ShowNotes = notes ? (await notes.render()).Content : null;
+const site = Astro.site ? Astro.site.href : 'https://3guys.chat/';
+const iso = (s) => 'PT' + Math.floor(s / 3600) + 'H' + Math.floor((s % 3600) / 60) + 'M' + (s % 60) + 'S';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: ep.title,
+  url: new URL('/episodes/' + ep.slug + '/', site).href,
+  datePublished: ep.date.toISOString().slice(0, 10),
+  description: ep.summary.length > 300 ? ep.summary.slice(0, 300).replace(/\s+\S*$/, '') + '…' : ep.summary,
+  episodeNumber: ep.number,
+  image: ep.image || new URL('/img/cover.jpg', site).href,
+  ...(ep.seconds ? { timeRequired: iso(ep.seconds) } : {}),
+  ...(ep.audio ? { associatedMedia: { '@type': 'MediaObject', contentUrl: ep.audio } } : {}),
+  partOfSeries: { '@type': 'PodcastSeries', name: '3 Guys in a Basement', url: site },
+};
 ---
-<Base title={ep.title} description={ep.summary.slice(0, 180)} image={ep.image || '/img/cover.jpg'} page="episodes">
+<Base title={ep.title} description={ep.summary.slice(0, 180)} image={ep.image || '/img/cover.jpg'} page="episodes" jsonld={jsonld}>
   <article class="hero">
     <div class="hero-main">
       <div class="kicker">
