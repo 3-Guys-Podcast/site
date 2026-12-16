@@ -140,3 +140,16 @@ h1 a:hover { color: var(--color-accent-200); }
 .latest-teaser { margin: 0; opacity: 0.85; max-width: 46em; }
 .latest-more { align-self: flex-start; }
 .home-submit .btn { margin-top: var(--space-4); }
+.home-hero { align-items: center; grid-template-columns: minmax(0, 1.6fr) minmax(0, 300px); }
+.home-doors .card-body { font-size: 13px; max-width: none; color: inherit; }
+@media (max-width: 900px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); }
+  .home-hero .hero-side { order: -1; }
+  .home-hero .cover { max-width: 200px; }
+}
+@media (max-width: 680px) {
+  .home-title { font-size: 36px; }
+  .latest { padding: var(--space-4); }
+  .latest-title { font-size: 26px; }
+  .home-subscribe .btn { min-height: 44px; }
+}
