@@ -15,8 +15,25 @@ const entries = places
     return { ...p, ep, href: '/episodes/' + ep.slug + '/?t=' + p.seconds };
   })
   .sort((a, b) => b.ep.date - a.ep.date);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Where We Eat',
+  itemListElement: entries.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Restaurant',
+      name: p.name,
+      servesCuisine: p.kind,
+      address: p.address,
+      ...(p.url ? { url: p.url } : {}),
+    },
+  })),
+};
 ---
-<Base title="Where We Eat" description="The restaurants where we eat before we hit record, what we ordered, and what we thought." page="eat">
+<Base title="Where We Eat" description="The restaurants where we eat before we hit record, what we ordered, and what we thought." page="eat" jsonld={jsonld}>
   <section class="pad places">
     <h1>Where We Eat</h1>
     <p class="lead">Lately our episodes start with dinner out in the Chicago suburbs. Here's where we went, what we ordered, and what we thought.</p>

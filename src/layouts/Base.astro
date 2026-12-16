@@ -6,7 +6,7 @@ import '../styles/miniplayer.css';
 import { ViewTransitions as ClientRouter } from 'astro:transitions';
 import MiniPlayer from '../components/MiniPlayer.astro';
 
-const { title, description, image = '/img/cover.jpg', page = '', jsonld = null } = Astro.props;
+const { title, description, image = '/img/cover.jpg', page = '', jsonld = null, noindex = false } = Astro.props;
 const site = '3 Guys in a Basement';
 const full = title ? title + ' — ' + site : site;
 const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
@@ -28,6 +28,7 @@ const nav = [
   <title>{full}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={url}>
+  {noindex && <meta name="robots" content="noindex">}
   <link rel="icon" href="/img/cover.jpg">
   <link rel="alternate" type="application/rss+xml" title={site} href="https://feed.podbean.com/ThreeGuysBasement/feed.xml">
   <meta property="og:title" content={full}>
