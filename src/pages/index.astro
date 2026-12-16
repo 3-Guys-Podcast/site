@@ -1,7 +1,7 @@
 ---
-// Home: the front door for the show. Who we are first, the latest episode as
-// one compact block (the full description and chapters live on its own page),
-// then doorways into the rest of the site.
+// Home: the front door for the show. Who we are, then the latest episode with
+// its play button, all before the cover art on a phone (the full description
+// and chapters live on its own page), then doorways into the rest of the site.
 import Base from '../layouts/Base.astro';
 import Player from '../components/Player.astro';
 import { getShow } from '../lib/feed.js';
@@ -22,6 +22,24 @@ const place = places
   .sort((a, b) => b.ep.date - a.ep.date)[0];
 
 const tape = (await getTapes())[0];
+
+// Start here: three hand-picked moments for a first-time listener. Each opens
+// its episode page at that time. Picked by Chris, 2026-12-16.
+const clock = (t) => {
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), x = t % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(x).padStart(2, '0');
+};
+const startHere = [
+  { slug: 'its-not-the-size-of-the-typewriter', at: 964,
+    title: 'Clint gave him the sheet music in fourth grade',
+    hook: 'Tom grew up to become a jazz pianist and music teacher. Years later, he and Clint play "The Wreck of the Edmund Fitzgerald" together in the basement.' },
+  { slug: 'the-homework-episode', at: 4500,
+    title: 'A hundred lives. Gift or sentence?',
+    hook: 'We gave ourselves homework on Buddhism. Somehow that turned into a question for the whole table: if you had to live a hundred lives, would you want to?' },
+  { slug: 'does-dad-know', at: 2061,
+    title: 'You get to ban one Christmas song',
+    hook: '"The Twelve Days of Christmas" is in trouble. Then Clint brings in the gospel remix.' },
+].filter((m) => bySlug.has(m.slug)).map((m) => ({ ...m, ep: bySlug.get(m.slug) }));
 
 const post = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date - a.data.date)[0];
@@ -47,10 +65,19 @@ const jsonld = {
     <div class="hero-main">
       <h1 class="home-title">3 Guys in a Basement</h1>
       <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
+      <article class="latest card elev-sm">
+        <span class="card-kicker">Latest · Episode {latest.num} · {latest.dateLabel} · {latest.duration}</span>
+        <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
+        <p class="latest-teaser">{teaser}</p>
+        <Player episode={{ ...latest, chapters: [] }} />
+        <a class="btn btn-ghost latest-more" href={'/episodes/' + latest.slug + '/'}>Show notes and chapters →</a>
+      </article>
       <div class="home-subscribe">
-        <a class="btn btn-primary" href="https://podcasts.apple.com/us/podcast/3-guys-in-a-basement/id1896705002">Apple Podcasts</a>
-        <a class="btn btn-primary" href="https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy">Spotify</a>
+        <span class="muted tiny">Or follow on</span>
+        <a class="btn btn-secondary" href="https://podcasts.apple.com/us/podcast/3-guys-in-a-basement/id1896705002">Apple Podcasts</a>
+        <a class="btn btn-secondary" href="https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy">Spotify</a>
         <a class="btn btn-ghost" href={show.link}>Every other app →</a>
+        {startHere.length > 0 && <a class="btn btn-ghost home-new" href="#start-here">New here? Start here ↓</a>}
       </div>
     </div>
     <aside class="hero-side">
@@ -58,18 +85,24 @@ const jsonld = {
     </aside>
   </section>
 
-  <section class="pad">
-    <div class="section-head">
-      <h6>Latest episode</h6><span class="rule"></span>
-    </div>
-    <article class="latest card elev-sm">
-      <span class="card-kicker">Episode {latest.num} · {latest.dateLabel} · {latest.duration}</span>
-      <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
-      <p class="latest-teaser">{teaser}</p>
-      <Player episode={{ ...latest, chapters: [] }} />
-      <a class="btn btn-secondary latest-more" href={'/episodes/' + latest.slug + '/'}>Show notes and chapters →</a>
-    </article>
-  </section>
+  {startHere.length > 0 && (
+    <section class="pad start-here" id="start-here">
+      <div class="section-head">
+        <h6>Start here</h6><span class="rule"></span>
+      </div>
+      <p class="start-lead">Three moments from the show. Pick one and jump right in.</p>
+      <div class="cards">
+        {startHere.map((m) => (
+          <a class="card elev-sm start-card" href={'/episodes/' + m.slug + '/?t=' + m.at}>
+            <span class="card-kicker">Episode {Number(m.ep.num)} · {m.ep.title}</span>
+            <span class="card-title">{m.title}</span>
+            <p class="card-body">{m.hook}</p>
+            <span class="start-go">Listen from {clock(m.at)} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="band home-doors">
     <h6>Around the basement</h6>
@@ -119,7 +152,7 @@ const jsonld = {
   </section>
 
   <section class="band home-submit">
-    <h6>Give us homework</h6>
+    <h6>Give Us Homework</h6>
     <p>Every episode ends with an assignment we give ourselves. Send us one, or a question for the table, and we might take it on.</p>
     <a class="btn btn-primary" href="/submit/">Send us one →</a>
   </section>

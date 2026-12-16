@@ -147,6 +147,10 @@
 
     // Bind whatever controls the newly-arrived page has. Runs on first load and
     // after every client-side navigation.
+    // A shared link is a fresh page load ("Someone sent you this moment"); a time
+    // tapped elsewhere on the site arrives by client-side navigation ("Cued up").
+    // Either way the bar stays until the audio is actually playing.
+    let firstBind = true;
     const bindPage = () => {
       document.querySelectorAll('[data-page-play]').forEach((b) => {
         if (b.dataset.bound) return;
@@ -164,6 +168,29 @@
           const host = b.closest('[data-episode]');
           const d = JSON.parse(host.dataset.episode);
           window.TGB.load(d, Number(b.dataset.seek), true);
+          // The address bar now points at this moment, so it can be shared as is.
+          try { history.replaceState(history.state, '', location.pathname + '?t=' + b.dataset.seek); } catch {}
+        });
+      });
+      // "Copy link" beside each chapter: this page, opened at that moment.
+      document.querySelectorAll('[data-copy-moment]').forEach((b) => {
+        if (b.dataset.bound) return;
+        b.dataset.bound = '1';
+        b.addEventListener('click', async () => {
+          const url = location.origin + location.pathname + '?t=' + b.dataset.copyMoment;
+          let ok = false;
+          try { await navigator.clipboard.writeText(url); ok = true; } catch {
+            const ta = document.createElement('textarea');
+            ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { ok = document.execCommand('copy'); } catch {}
+            ta.remove();
+          }
+          const label = b.querySelector('[data-copy-label]');
+          label.textContent = ok ? 'Copied' : url;
+          b.classList.toggle('is-copied', ok);
+          clearTimeout(b._t);
+          b._t = setTimeout(() => { label.textContent = 'Copy link'; b.classList.remove('is-copied'); }, 2000);
         });
       });
       document.querySelectorAll('[data-rate]').forEach((b) => {
@@ -175,6 +202,25 @@
       // silently jumping there.
       const epHost = document.querySelector('[data-episode]');
       const resume = document.querySelector('[data-resume]');
+      const t = Number(new URLSearchParams(location.search).get('t'));
+      if (epHost && resume && !resume.dataset.bound && t > 0) {
+        // Opened from a shared moment: cue it, and offer the play button,
+        // since browsers won't start sound before the visitor taps something.
+        resume.dataset.bound = '1';
+        const d = JSON.parse(epHost.dataset.episode);
+        resume.dataset.key = d.key;
+        let at = '';
+        for (const c of d.chapters || []) if (c.start <= t) at = c.title;
+        const line = (firstBind ? 'Someone sent you this moment' : 'Cued up') + (at ? ': ' + at : '');
+        resume.querySelector('.resume-text').textContent = /[.?!]$/.test(line) ? line : line + '.';
+        resume.querySelector('[data-resume-go]').textContent = 'Play from ' + fmt(t);
+        resume.hidden = false;
+        resume.querySelector('[data-resume-go]').addEventListener('click', () => {
+          resume.hidden = true; window.TGB.load(d, t, true);
+        });
+        resume.querySelector('[data-resume-dismiss]').addEventListener('click', () => { resume.hidden = true; });
+        window.TGB.load(d, t, true);
+      }
       if (epHost && resume && !resume.dataset.bound) {
         resume.dataset.bound = '1';
         const d = JSON.parse(epHost.dataset.episode);
@@ -194,9 +240,8 @@
           try { localStorage.removeItem('tgb:pos:' + d.key); } catch {}
         });
       }
-      const t = new URLSearchParams(location.search).get('t');
-      const host = document.querySelector('[data-episode]');
-      if (t && host) window.TGB.load(JSON.parse(host.dataset.episode), Number(t), true);
+      if (t > 0 && epHost && !resume) window.TGB.load(JSON.parse(epHost.dataset.episode), t, true);
+      firstBind = false;
       paint();
     };
 
