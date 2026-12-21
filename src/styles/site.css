@@ -34,7 +34,7 @@ h1 a:hover { color: var(--color-accent-hover); }
 .section-head.tight { margin-top: var(--space-8); }
 .band { background: var(--color-section); padding: var(--space-8); }
 .band p { margin: 0; font-size: 1.0625rem; max-width: 65ch; color: var(--color-neutral-100); text-wrap: pretty; }
-.band .eyebrow { margin: 0 0 var(--space-4); color: var(--color-label); }
+.band .eyebrow { margin: 0 0 var(--space-4); color: var(--color-accent-2-200); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); }
 .cards .card { text-decoration: none; color: inherit; }
 .subscribe { display: grid; gap: var(--space-2); }
