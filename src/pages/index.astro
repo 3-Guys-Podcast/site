@@ -70,10 +70,16 @@ const jsonld = {
 ---
 <Base title="" description={show.description} page="home" jsonld={jsonld}>
   <section class="hero home-hero">
-    <div class="hero-main">
-      <h1 class="home-title">3 Guys in a Basement</h1>
-      <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
-      {startHere.length > 0 && <a class="home-new" href="#start-here">New here? Start here ↓</a>}
+    <div class="hero-top">
+      <div class="hero-main">
+        <div class="title-box"><h1 class="home-title">3 Guys in a Basement</h1></div>
+        <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
+        {startHere.length > 0 && <a class="home-new" href="#start-here">New here? Start here ↓</a>}
+      </div>
+      <div class="hero-side">
+        <Picture class="cover" src={cover} formats={['avif', 'webp']} widths={[320, 480, 760]} sizes="(max-width: 680px) 96px, (max-width: 900px) 200px, 300px" loading="eager" fetchpriority="high" alt="3 Guys in a Basement cover art" />
+      </div>
+    </div>
       <article class="latest card elev-sm">
         <span class="card-kicker">Latest · Episode {latest.num} · {latest.dateLabel}</span>
         <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
@@ -87,10 +93,6 @@ const jsonld = {
         <a class="btn btn-secondary" href="https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy">Spotify</a>
         <a class="btn btn-ghost" href={show.link}>Every other app →</a>
       </div>
-    </div>
-    <aside class="hero-side">
-      <Picture class="cover" src={cover} formats={['avif', 'webp']} widths={[320, 480, 760]} sizes="(max-width: 900px) 160px, 300px" loading="eager" fetchpriority="high" alt="3 Guys in a Basement cover art" />
-    </aside>
   </section>
 
   {startHere.length > 0 && (

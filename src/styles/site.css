@@ -142,7 +142,7 @@ h1 a:hover { color: var(--color-accent-hover); }
 
 /* Home: the show is the subject; the latest episode is one compact block. */
 /* Home title in the cover's poster face (Bebas Neue, picked by Chris 2026-12-21), sized to its column so it stays on one line. */
-.hero-main { container-type: inline-size; }
+.title-box { container-type: inline-size; }
 .home-title { font-size: min(5rem, 100cqi / 8.6); line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; margin: 0 0 var(--space-6); }
 .home-subscribe { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; margin-top: var(--space-6); }
 .home-hero .latest { margin-top: var(--space-6); }
@@ -153,11 +153,15 @@ h1 a:hover { color: var(--color-accent-hover); }
 .latest-teaser { margin: 0; opacity: 0.85; max-width: 65ch; }
 .latest-more { align-self: flex-start; margin-left: calc(-1 * (var(--space-1) + 1px)); } /* optical: text meets the card's left edge; the hover tint keeps its padding */
 .home-submit .btn { margin-top: var(--space-4); }
-.home-hero { align-items: start; grid-template-columns: minmax(0, 1.6fr) minmax(0, 300px); }
+/* Cover beside the title and intro; the latest episode and everything below run the full width (option A, 2026-12-21). */
+.home-hero { display: block; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: var(--space-8); align-items: center; }
+.home-hero .hero-side { position: static; }
+.home-hero .latest { margin-top: var(--space-8); }
 .home-doors .card-body { font-size: 0.8125rem; max-width: none; color: inherit; }
 @media (max-width: 900px) {
-  .home-hero { grid-template-columns: minmax(0, 1fr); }
-  .home-hero .cover { max-width: 160px; }
+  .hero-top { grid-template-columns: minmax(0, 1fr) 200px; column-gap: var(--space-6); }
+  .home-hero .cover { max-width: none; }
 }
 @media (max-width: 680px) {
   .latest { padding: var(--space-4); }
@@ -194,7 +198,13 @@ h1 a:hover { color: var(--color-accent-hover); }
   .earlier .ep-row .r { display: inline; }
 }
 @media (max-width: 680px) {
-  .home-hero .hero-side { display: none; }
+  .hero-top { grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "title cover" "lead lead" "new new"; column-gap: var(--space-4); align-items: center; }
+  .hero-top .hero-main { display: contents; }
+  .hero-top .title-box { grid-area: title; }
+  .hero-top .lead { grid-area: lead; margin-top: var(--space-4); }
+  .hero-top .home-new { grid-area: new; justify-self: start; }
+  .hero-top .hero-side { grid-area: cover; }
+  .hero-top .home-title { margin: 0; white-space: normal; font-size: 2.75rem; line-height: 0.92; }
   .track { flex-direction: column; gap: var(--space-2); min-height: 44px; }
   .track-sep { display: none; }
   .track-hook { display: block; margin-top: 2px; }
