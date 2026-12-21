@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T18:32:49.133Z",
+  "title": "Design System: 3 Guys in a Basement",
+  "extensions": {
+    "colorMeta": {
+      "bulb-orange": {
+        "role": "primary",
+        "displayName": "Bulb Orange",
+        "canonical": "#f86a26",
+        "tonalRamp": [
+          "#4f250b",
+          "#7c3a11",
+          "#a94f16",
+          "#d2641d",
+          "#f86a26",
+          "#f28f4d",
+          "#f5a570",
+          "#fde3cf"
+        ]
+      },
+      "band-teal": {
+        "role": "secondary",
+        "displayName": "Band Teal",
+        "canonical": "#10333f",
+        "tonalRamp": [
+          "#0e3138",
+          "#164c56",
+          "#1f6874",
+          "#2a8894",
+          "#35a8b4",
+          "#4ec3ce",
+          "#7ad2dd",
+          "#d8f2f5"
+        ]
+      },
+      "teal-light": {
+        "role": "secondary",
+        "displayName": "Light Teal",
+        "canonical": "#a9e3ea"
+      },
+      "basement-navy": {
+        "role": "neutral",
+        "displayName": "Basement Navy",
+        "canonical": "#14202e",
+        "tonalRamp": [
+          "#14202e",
+          "#1b2c3d",
+          "#2a3d51",
+          "#40505f",
+          "#5d6b78",
+          "#7d8994",
+          "#9aa3ad",
+          "#f3ede2"
+        ]
+      },
+      "panel-navy": {
+        "role": "neutral",
+        "displayName": "Panel Navy",
+        "canonical": "#1b2c3d"
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#f3ede2"
+      },
+      "label-gray": {
+        "role": "neutral",
+        "displayName": "Label Gray",
+        "canonical": "#9aa3ad"
+      },
+      "quiet-gray": {
+        "role": "neutral",
+        "displayName": "Quiet Gray",
+        "canonical": "#7d8994"
+      },
+      "rule-navy": {
+        "role": "neutral",
+        "displayName": "Rule Navy",
+        "canonical": "#2a3d51"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles (h1) and \"Start here\"; uppercase Bebas Neue."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings (h2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and episode names in lists."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, show notes and bios."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrows, kickers and episode numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sm",
+        "value": "0 0 0 1px #3f424d",
+        "purpose": "Hairline outline on cards."
+      },
+      {
+        "name": "md",
+        "value": "0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55)",
+        "purpose": "The cover art only."
+      },
+      {
+        "name": "lg",
+        "value": "0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65)",
+        "purpose": "Dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "page-transition",
+        "value": "Astro view transitions (default fade)",
+        "purpose": "Page changes keep the mini player playing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "680px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Outlined orange call to action, such as \"Send us one\".",
+      "html": "<button class=\"ds-btn-primary\">Send us one →</button>",
+      "css": ".ds-btn-primary{font:500 14px/1.2 \"Inter Variable\",Inter,system-ui,sans-serif;color:#f86a26;background:transparent;border:1px solid #f86a26;border-radius:8px;padding:5.6px 10px;cursor:pointer}.ds-btn-primary:hover{background:color-mix(in srgb,#f86a26 12%,transparent)}.ds-btn-primary:active{background:color-mix(in srgb,#f86a26 22%,transparent)}.ds-btn-primary:focus-visible{outline:2px solid #f86a26;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet outlined button, such as the Apple Podcasts and Spotify links.",
+      "html": "<button class=\"ds-btn-secondary\">Apple Podcasts</button>",
+      "css": ".ds-btn-secondary{font:500 14px/1.2 \"Inter Variable\",Inter,system-ui,sans-serif;color:#f3ede2;background:transparent;border:1px solid #2a3d51;border-radius:8px;padding:5.6px 10px;cursor:pointer}.ds-btn-secondary:hover{background:color-mix(in srgb,#f3ede2 7%,transparent)}.ds-btn-secondary:active{background:color-mix(in srgb,#f3ede2 14%,transparent)}.ds-btn-secondary:focus-visible{outline:2px solid #f86a26;outline-offset:2px}"
+    },
+    {
+      "name": "Playback Rate",
+      "kind": "chip",
+      "refersTo": "rate-current",
+      "description": "Playback speed choices; the current one is a filled orange pill.",
+      "html": "<div class=\"ds-rates\"><button class=\"ds-rate is-current\" aria-pressed=\"true\">1×</button><button class=\"ds-rate\" aria-pressed=\"false\">1.25×</button><button class=\"ds-rate\" aria-pressed=\"false\">1.5×</button></div>",
+      "css": ".ds-rates{display:flex;gap:5.6px}.ds-rate{font:500 12px \"Inter Variable\",Inter,system-ui,sans-serif;color:#f86a26;background:transparent;border:0;border-radius:6px;padding:5.6px 8.4px;cursor:pointer}.ds-rate:hover{background:color-mix(in srgb,#f86a26 10%,transparent)}.ds-rate.is-current{color:#14202e;background:#f86a26}.ds-rate:focus-visible{outline:2px solid #f86a26;outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A linked card for Where We Eat, Basement Tapes and the blog.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-kicker\">Where We Eat</span><span class=\"ds-card-title\">Allegory</span><p class=\"ds-card-body\">Pepper picked it for the Christmas decorations, and it delivered.</p><span class=\"ds-card-meta\">Farm to table · Naperville</span></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:5.6px;padding:8.4px;border-radius:8px;background:#1b2c3d;box-shadow:0 0 0 1px #3f424d;color:#f3ede2;text-decoration:none;font-family:\"Inter Variable\",Inter,system-ui,sans-serif;max-width:320px}.ds-card:hover{box-shadow:0 0 0 1px #595d6c}.ds-card:focus-visible{outline:2px solid #f86a26;outline-offset:2px}.ds-card-kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9aa3ad}.ds-card-title{font-size:17px;font-weight:500;line-height:1.2}.ds-card-body{margin:0;font-size:13px;text-wrap:balance}.ds-card-meta{font-size:12px;color:#9aa3ad}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field on Give Us Homework.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\" placeholder=\"First name is fine\"></label>",
+      "css": ".ds-field{display:block;font-family:\"Inter Variable\",Inter,system-ui,sans-serif}.ds-field span{display:block;font-size:12px;margin-bottom:5px;color:color-mix(in srgb,#f3ede2 70%,transparent)}.ds-input{width:100%;min-height:36px;padding:6px 10px;font:14px \"Inter Variable\",Inter,system-ui,sans-serif;color:#f3ede2;caret-color:#f86a26;background:#1b2c3d;border:1px solid #2a3d51;border-radius:8px}.ds-input::placeholder{color:#9aa3ad;opacity:1}.ds-input:hover{border-color:color-mix(in srgb,#f3ede2 45%,transparent)}.ds-input:focus-visible{outline:2px solid #f86a26;outline-offset:0;border-color:#f86a26}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Site header: wordmark left, text links right.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">3 Guys in a Basement</span><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Episodes</a><a href=\"#\">About</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:11.2px;padding:16.8px 22.4px;background:#14202e;font-family:\"Inter Variable\",Inter,system-ui,sans-serif}.ds-nav-brand{margin-right:auto;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#f3ede2}.ds-nav a{color:#f3ede2;text-decoration:none;font-size:14px}.ds-nav a:hover,.ds-nav a[aria-current=page]{color:#f86a26}.ds-nav a:focus-visible{outline:2px solid #f86a26;outline-offset:2px}"
+    },
+    {
+      "name": "Page Title",
+      "kind": "custom",
+      "description": "Poster-face page title in Bebas Neue.",
+      "html": "<h1 class=\"ds-title\">3 Guys in a Basement</h1>",
+      "css": ".ds-title{margin:0;font:400 52px/0.95 \"Bebas Neue\",\"Inter Variable\",system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#f3ede2;background:#14202e;padding:11.2px}"
+    },
+    {
+      "name": "Chapter Row",
+      "kind": "custom",
+      "description": "Signature: a chapter you can jump to, with its time in orange and a copy-link button.",
+      "html": "<div class=\"ds-chapter\"><button class=\"ds-chapter-go\"><span class=\"ds-dot\"></span><span class=\"ds-t\">34:21</span><span class=\"ds-c\">Ban one carol: 12 Days, Grandma Got Run Over, and a gospel remix</span></button><button class=\"ds-copy\">Copy link</button></div>",
+      "css": ".ds-chapter{display:flex;align-items:center;gap:5.6px;border-bottom:1px solid #2a3d51;background:#14202e;font-family:\"Inter Variable\",Inter,system-ui,sans-serif}.ds-chapter-go{flex:1;display:grid;grid-template-columns:10px 76px 1fr;gap:11.2px;align-items:baseline;text-align:left;background:transparent;border:0;padding:11.2px 0;color:#f3ede2;cursor:pointer;font:inherit}.ds-chapter-go:hover{color:color-mix(in oklab,#f86a26 80%,white)}.ds-chapter-go:focus-visible,.ds-copy:focus-visible{outline:2px solid #f86a26;outline-offset:-2px}.ds-dot{width:5px;height:5px;border-radius:50%;background:#f86a26;align-self:center}.ds-t{font-size:13px;color:#f86a26;font-variant-numeric:tabular-nums}.ds-c{font-size:15px}.ds-copy{background:transparent;border:0;padding:5.6px 8.4px;font-size:12px;color:#9aa3ad;cursor:pointer}.ds-copy:hover{color:#f86a26}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Basement Rec Room",
+    "overview": "The site should feel like walking down the stairs into a finished basement on a weeknight: dark paneling, one warm bulb over the table, three friends already mid-conversation. Everything comes from the cover art. The ground is the basement's navy, the text is the cream of the cover lettering, and the single warm color is the bulb's orange. Nothing is polished past the point where it stops feeling lived in.\n\nThe show is two hours of people who have known each other for twenty-some years, so the site gets out of the way of the audio. Its loudest moments are the page titles, set in a condensed poster face that echoes \"3 GUYS / BASEMENT\" on the cover. Everything else is quiet Inter on navy. The voice in the copy is self-deprecating (\"nobody asked for this, we made it anyway\") and the design should never undercut it by looking like it spent money.\n\nIt rejects four looks outright: the slick tech startup (gradients, glassy cards, purple-blue glow), the corporate media network (NPR or iHeart polish, ad slots, stock photos), the bro-cast (neon, shouting, energy-drink hype), and the cutesy (bubbly shapes, pastels, cartoon icons).",
+    "keyCharacteristics": [
+      "Warm, curious, honest, funny and unpretentious, all at once.",
+      "One dark ground, one warm accent, one cream ink.",
+      "Poster-face titles, plain-spoken body text.",
+      "Audio first: the play button and the chapter times are the main way in.",
+      "Flat panels on navy, outlined by hairlines rather than lifted by shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Bulb Rule",
+        "body": "Orange means \"you can tap this\". A heading, label or decoration that does nothing is never orange; it is Cream or Label Gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Orange Rule",
+        "body": "There is one orange (#f86a26) and its hover tint. No second orange family, no lighter orange for text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Band Label Rule",
+        "body": "Text on Band Teal is Cream or Light Teal, never gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Poster Title Rule",
+        "body": "Bebas Neue is for page titles and \"Start here\" only. Card titles, episode names, section labels and body text stay Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clean Last Line Rule",
+        "body": "Paragraphs use `text-wrap: pretty`; list items, card blurbs and intros use `text-wrap: balance`. No paragraph should end on a single word.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "A panel is set apart by an outline or a tonal step, not a floating drop shadow. Only the cover and dialogs cast a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Bulb Orange (#f86a26) for things that can be tapped or clicked.",
+      "**Do** set page titles in Bebas Neue, uppercase, and everything else in Inter.",
+      "**Do** keep the home title on one line at every width.",
+      "**Do** use Cream or Light Teal (#a9e3ea) for text on Band Teal (#10333f).",
+      "**Do** run every local image through Astro's image component, so it ships as AVIF or WebP at the size it is shown.",
+      "**Do** keep text at 12px or larger, and tap targets at 44px or larger on phones.",
+      "**Do** put heading levels in order (h1, then h2, then h3) on every page.",
+      "**Do** keep the copy in the show's own voice: first names only, self-deprecating, plain."
+    ],
+    "donts": [
+      "**Don't** make a static label or heading orange.",
+      "**Don't** add a second orange, a gradient or a glow.",
+      "**Don't** put gray text on Band Teal.",
+      "**Don't** add drop shadows to cards; use the hairline.",
+      "**Don't** link anything for listening to the podcast to YouTube. Song pages may link to YouTube.",
+      "**Don't** use stock photos, ad slots, neon, pastel or bubbly rounded shapes.",
+      "**Don't** load fonts from Google; serve them from the site."
+    ]
+  }
+}
