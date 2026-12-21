@@ -19,12 +19,14 @@
   --color-neutral-800: #2a3d51;
   --color-neutral-900: #1b2c3d;
 
-  --color-accent: #ef7a2c;
+  --color-accent: #f86a26; /* the cover's orange (option B, 2026-12-21) */
+  --color-accent-hover: color-mix(in oklab, var(--color-accent) 80%, white);
+  --color-label: var(--color-neutral-400); /* labels and headings that are not links */
   --color-accent-100: #fde3cf;
   --color-accent-200: #fac59f;
   --color-accent-300: #f5a570;
   --color-accent-400: #f28f4d;
-  --color-accent-500: #ef7a2c;
+  --color-accent-500: #f86a26;
   --color-accent-600: #d2641d;
   --color-accent-700: #a94f16;
   --color-accent-800: #7c3a11;
