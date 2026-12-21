@@ -66,7 +66,7 @@ h1 a:hover { color: var(--color-accent-hover); }
 .prose p { margin: 0 0 var(--space-4); }
 .shownotes { margin-top: var(--space-8); }
 .shownotes h3 { font-size: 1.0625rem; line-height: 1.35; margin: var(--space-6) 0 var(--space-3); }
-.shownotes h3 a { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; font-variant-numeric: tabular-nums; margin-right: var(--space-2); }
+.shownotes h3 a { color: var(--color-accent); text-decoration: none; font-variant-numeric: tabular-nums; margin-right: var(--space-2); }
 .shownotes h3 a:hover { color: var(--color-accent-hover); }
 .shownotes ul { margin: 0 0 var(--space-4); padding-left: 1.2em; }
 .shownotes li { margin: 0 0 var(--space-2); }
@@ -205,3 +205,6 @@ h1 a:hover { color: var(--color-accent-hover); }
 .skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 50; padding: var(--space-3) var(--space-4); background: var(--color-accent); color: var(--color-bg); border-radius: var(--radius-md); font-weight: 600; text-decoration: none; }
 .skip-link:focus { top: var(--space-4); }
 main:focus { outline: none; }
+/* Links inside sentences keep a quiet underline: orange on cream text is only 2.55:1, so color alone would not mark them (WCAG 1.4.1). Standalone links (nav, buttons, cards, chapter times) have none. */
+.prose a, .shownotes li a, .shownotes p a { text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+.prose a:hover, .shownotes li a:hover, .shownotes p a:hover { text-decoration-color: currentColor; }
