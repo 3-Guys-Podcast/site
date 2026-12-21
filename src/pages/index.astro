@@ -16,7 +16,12 @@ const show = await getShow();
 const [latest, ...earlier] = show.episodes;
 const bySlug = new Map(show.episodes.map((ep) => [ep.slug, ep]));
 
-const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
+const clip = (s, n) => {
+  if (s.length <= n) return s;
+  const cut = s.slice(0, Math.round(n * 1.2));
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return end > n * 0.4 ? cut.slice(0, end + 1) : s.slice(0, n).replace(/[\s,;:]+\S*$/, '') + '…';
+};
 const teaser = teasers[latest.slug] || clip(latest.summary, 240);
 
 const place = places

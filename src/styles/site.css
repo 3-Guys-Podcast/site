@@ -200,3 +200,8 @@ h1 a:hover { color: var(--color-accent-hover); }
   .track-hook { display: block; margin-top: 2px; }
   .home-new { min-height: 44px; }
 }
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 50; padding: var(--space-3) var(--space-4); background: var(--color-accent); color: var(--color-bg); border-radius: var(--radius-md); font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: var(--space-4); }
+main:focus { outline: none; }

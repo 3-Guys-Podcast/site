@@ -42,7 +42,7 @@ episode: does-dad-know
 ### [1:16:40](?t=4600) Finding out about Santa
 
 - Pepper gave her son the full "now you get to be a Santa too" talk over hot cocoa. He looked her in the eye and asked, "Does dad know?" The dad is Nick, the former paid Santa.
-- Pepper's parents set a trap to catch her snooping for presents. Nick dressed up as Santa and climbed into the fireplace for an iPad camera.
+- The snooping trap: Pepper's parents wanted to catch her hunting for presents, so Nick put on the Santa suit and climbed into the fireplace for the iPad camera.
 
 ### [1:36:28](?t=5788) The worst Santa, and NORAD's wrong number
 

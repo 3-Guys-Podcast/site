@@ -36,7 +36,7 @@ const jsonld = {
   partOfSeries: { '@type': 'PodcastSeries', name: '3 Guys in a Basement', url: site },
 };
 ---
-<Base title={ep.title} description={ep.summary.slice(0, 180)} image={ep.image || '/img/cover.jpg'} page="episodes" jsonld={jsonld}>
+<Base title={ep.title} description={ep.summary.length > 155 ? ep.summary.slice(0, 154).replace(/[\s,;:]+\S*$/, '') + '…' : ep.summary} image={ep.image || '/img/cover.jpg'} page="episodes" jsonld={jsonld}>
   <article class="hero">
     <div class="hero-main">
       <div class="kicker">

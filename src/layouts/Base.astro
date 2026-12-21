@@ -14,7 +14,7 @@ import cover from '../assets/cover.jpg';
 
 const { title, description, image = '/img/cover.jpg', page = '', jsonld = null, noindex = false } = Astro.props;
 const site = '3 Guys in a Basement';
-const full = title ? title + ' — ' + site : site;
+const full = title ? title + ' | ' + site : site;
 const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Home', key: 'home' },
@@ -49,6 +49,7 @@ const nav = [
   <ClientRouter />
 </head>
 <body class="ds-nocturne">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav site-nav">
     <a class="nav-brand brand" href="/">
       <Image src={cover} alt="" width={34} height={34} densities={[1, 2, 3]} format="webp" loading="eager" />
@@ -61,7 +62,7 @@ const nav = [
     </nav>
   </header>
 
-  <main><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
 
   <footer class="site-footer">
     <span class="mark"></span>
