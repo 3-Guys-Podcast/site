@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import cover from '../assets/cover.jpg';
 // Home: the front door for the show. Who we are, then the latest episode with
 // its play button, all before the cover art on a phone (the full description
 // and chapters live on its own page), then doorways into the rest of the site.
@@ -82,7 +84,7 @@ const jsonld = {
       </div>
     </div>
     <aside class="hero-side">
-      <img class="cover" src="/img/cover-800.webp" srcset="/img/cover-480.webp 480w, /img/cover-800.webp 800w, /img/cover-1280.webp 1280w" sizes="(max-width: 900px) 160px, 300px" width="800" height="800" alt="3 Guys in a Basement cover art">
+      <Picture class="cover" src={cover} formats={['avif', 'webp']} widths={[320, 480, 760]} sizes="(max-width: 900px) 160px, 300px" loading="eager" fetchpriority="high" alt="3 Guys in a Basement cover art" />
     </aside>
   </section>
 

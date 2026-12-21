@@ -5,6 +5,8 @@ import '../styles/site.css';
 import '../styles/miniplayer.css';
 import { ViewTransitions as ClientRouter } from 'astro:transitions';
 import MiniPlayer from '../components/MiniPlayer.astro';
+import { Image } from 'astro:assets';
+import cover from '../assets/cover.jpg';
 
 const { title, description, image = '/img/cover.jpg', page = '', jsonld = null, noindex = false } = Astro.props;
 const site = '3 Guys in a Basement';
@@ -47,7 +49,7 @@ const nav = [
 <body class="ds-nocturne">
   <header class="nav site-nav">
     <a class="nav-brand brand" href="/">
-      <img src="/img/cover-96.webp" alt="" width="34" height="34">
+      <Image src={cover} alt="" width={34} height={34} densities={[1, 2, 3]} format="webp" loading="eager" />
       <span>3 Guys in a Basement</span>
     </a>
     <nav class="nav-links">

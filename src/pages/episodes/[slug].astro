@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import cover from '../../assets/cover.jpg';
 import Base from '../../layouts/Base.astro';
 import Player from '../../components/Player.astro';
 import { getShow, isoDay } from '../../lib/feed.js';
@@ -64,7 +66,7 @@ const jsonld = {
     <aside class="hero-side">
       {ownArt
         ? <img class="cover" src={ep.image} width="380" height="380" loading="lazy" decoding="async" alt={'Cover art for ' + ep.title}>
-        : <img class="cover" src="/img/cover-800.webp" srcset="/img/cover-480.webp 480w, /img/cover-800.webp 800w, /img/cover-1280.webp 1280w" sizes="(max-width: 900px) 320px, 380px" width="800" height="800" loading="lazy" decoding="async" alt={'Cover art for ' + ep.title}>}
+        : <Picture class="cover" src={cover} formats={['avif', 'webp']} widths={[320, 480, 760]} sizes="(max-width: 900px) 320px, 380px" alt={'Cover art for ' + ep.title} />}
       <div class="subscribe">
         <a class="btn btn-secondary btn-block" href={ep.podbeanUrl}>Open on Podbean</a>
         <a class="btn btn-ghost" href="/episodes/">← All episodes</a>

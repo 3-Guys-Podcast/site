@@ -1,12 +1,17 @@
 ---
+import { Picture } from 'astro:assets';
+import cover from '../assets/cover.jpg';
+import hostClint from '../assets/host-clint.jpg';
+import hostChris from '../assets/host-chris.jpg';
+import hostNick from '../assets/host-nick.jpg';
 import Base from '../layouts/Base.astro';
 import { getShow } from '../lib/feed.js';
 
 const show = await getShow();
 const hosts = [
-  { name: 'Clint', img: '/img/host-clint-800.jpg', bio: 'Summers in Nestor Falls, Ontario, a standing fishing bet, and two German shorthaired pointers who steal things.' },
-  { name: 'Chris', img: '/img/host-chris-800.jpg', bio: "Chris spent three decades on ambulances and fire engines, then decided the sane next move was going back to school for nursing at an age when most people are counting down to retirement. He's the one on the show who signs up for the field trip, reads the book nobody assigned, and reports back whether it was worth it. He lives in the Chicago suburbs with two dogs who have opinions about his study schedule." },
-  { name: 'Nick', img: '/img/host-nick-800.jpg', bio: 'Married to Pepper. Went to the U.P. and found a restaurant that feeds bears outside the dining room window.' },
+  { name: 'Clint', img: hostClint, bio: 'Summers in Nestor Falls, Ontario, a standing fishing bet, and two German shorthaired pointers who steal things.' },
+  { name: 'Chris', img: hostChris, bio: "Chris spent three decades on ambulances and fire engines, then decided the sane next move was going back to school for nursing at an age when most people are counting down to retirement. He's the one on the show who signs up for the field trip, reads the book nobody assigned, and reports back whether it was worth it. He lives in the Chicago suburbs with two dogs who have opinions about his study schedule." },
+  { name: 'Nick', img: hostNick, bio: 'Married to Pepper. Went to the U.P. and found a restaurant that feeds bears outside the dining room window.' },
 ];
 ---
 <Base title="About" description="Meet Clint, Chris and Nick, three friends of twenty-some years who record long, wandering conversations in a basement in the Chicago suburbs, plus the guests who have joined them." page="about">
@@ -16,7 +21,7 @@ const hosts = [
       <p class="lead">{show.description}</p>
       <p class="muted">Episodes run two hours and change, which is exactly why every one gets a topic list with times. If the part you want is at 1:15, go to 1:15.</p>
     </div>
-    <aside class="hero-side"><img class="cover" src="/img/cover-800.webp" srcset="/img/cover-480.webp 480w, /img/cover-800.webp 800w, /img/cover-1280.webp 1280w" sizes="(max-width: 900px) 320px, 380px" width="800" height="800" alt="Cover art"></aside>
+    <aside class="hero-side"><Picture class="cover" src={cover} formats={['avif', 'webp']} widths={[320, 480, 760]} sizes="(max-width: 900px) 320px, 380px" loading="eager" fetchpriority="high" alt="Cover art" /></aside>
   </section>
 
   <section class="pad">
@@ -24,7 +29,7 @@ const hosts = [
     <div class="hosts">
       {hosts.map((h) => (
         <div class="host">
-          <img src={h.img} alt={h.name} width="800" height="1000" loading="lazy" decoding="async">
+          <Picture src={h.img} formats={['avif', 'webp']} widths={[320, 480, 800]} sizes="(max-width: 680px) 100vw, 400px" alt={h.name} />
           <h4>{h.name}</h4>
           <p class="muted">{h.bio}</p>
         </div>
