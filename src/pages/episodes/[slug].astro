@@ -6,10 +6,12 @@ import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
   const show = await getShow();
-  return show.episodes.map((ep) => ({ params: { slug: ep.slug }, props: { ep } }));
+  return show.episodes.map((ep) => ({ params: { slug: ep.slug }, props: { ep, showCover: show.cover } }));
 }
 
-const { ep } = Astro.props;
+const { ep, showCover } = Astro.props;
+// Most episodes use the show's 3000px art from Podbean; serve our own sized copy of it instead.
+const ownArt = ep.image && ep.image !== showCover;
 const transcripts = await getCollection('transcripts');
 const transcript = transcripts.find((t) => t.data.episode === ep.slug);
 const Transcript = transcript ? (await transcript.render()).Content : null;
@@ -40,12 +42,12 @@ const jsonld = {
       </div>
       <h1>{ep.title}</h1>
       <Player episode={ep} />
-      <div class="section-head tight"><h6>About this one</h6><span class="rule"></span></div>
+      <div class="section-head tight"><h2 class="eyebrow">About this one</h2><span class="rule"></span></div>
       <div class="prose" set:html={ep.html} />
 
       {ShowNotes && (
         <section class="shownotes">
-          <div class="section-head tight"><h6>Show notes</h6><span class="rule"></span><span class="muted tiny">Times are links</span></div>
+          <div class="section-head tight"><h2 class="eyebrow">Show notes</h2><span class="rule"></span><span class="muted tiny">Times are links</span></div>
           <div class="prose"><ShowNotes /></div>
           <p class="homework-invite">Got an assignment for the three of us, or a question for the table? <a href="/submit/">Give Us Homework →</a></p>
         </section>
@@ -60,7 +62,9 @@ const jsonld = {
     </div>
 
     <aside class="hero-side">
-      <img class="cover" src={ep.image || '/img/cover.jpg'} alt={'Cover art for ' + ep.title}>
+      {ownArt
+        ? <img class="cover" src={ep.image} width="380" height="380" loading="lazy" decoding="async" alt={'Cover art for ' + ep.title}>
+        : <img class="cover" src="/img/cover-800.webp" srcset="/img/cover-480.webp 480w, /img/cover-800.webp 800w, /img/cover-1280.webp 1280w" sizes="(max-width: 900px) 320px, 380px" width="800" height="800" loading="lazy" decoding="async" alt={'Cover art for ' + ep.title}>}
       <div class="subscribe">
         <a class="btn btn-secondary btn-block" href={ep.podbeanUrl}>Open on Podbean</a>
         <a class="btn btn-ghost" href="/episodes/">← All episodes</a>

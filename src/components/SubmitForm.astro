@@ -31,7 +31,7 @@ const { endpoint } = Astro.props;
       <textarea class="input" id="message" name="message" rows="5" placeholder="Two sentences beats two paragraphs." required></textarea>
     </div>
 
-    <p class="form-error" data-submit-error hidden></p>
+    <p class="form-error" data-submit-error role="alert" hidden></p>
     <button class="btn btn-primary btn-block" type="submit" data-submit-btn>Send it to all three</button>
     <span class="muted tiny">No account, no list. Or just email <a href="mailto:info@3guys.chat">info@3guys.chat</a>.</span>
   </form>

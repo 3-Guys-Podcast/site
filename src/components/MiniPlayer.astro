@@ -2,9 +2,9 @@
 // One audio element for the whole site. Survives navigation via transition:persist.
 ---
 <div class="mini" data-mini transition:persist="tgb-mini">
-  <button class="btn btn-primary btn-icon mini-play" type="button" data-mini-toggle aria-label="Play or pause">
+  <button class="btn btn-primary btn-icon mini-play" type="button" data-mini-toggle data-state="paused" aria-label="Play">
     <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" data-mini-icon-play><polygon points="2,0.5 11,6 2,11.5" fill="currentColor"></polygon></svg>
-    <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" data-mini-icon-pause hidden><rect x="2" y="1" width="3" height="10" fill="currentColor"></rect><rect x="7" y="1" width="3" height="10" fill="currentColor"></rect></svg>
+    <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" data-mini-icon-pause><rect x="2" y="1" width="3" height="10" fill="currentColor"></rect><rect x="7" y="1" width="3" height="10" fill="currentColor"></rect></svg>
   </button>
 
   <div class="mini-body">
@@ -12,8 +12,8 @@
       <a class="mini-title" href="/" data-mini-title>Nothing playing</a>
       <span class="mini-chapter" data-mini-chapter></span>
     </div>
-    <div class="mini-track" data-mini-track role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
-      <div class="mini-fill" data-mini-fill></div>
+    <div class="mini-track" data-mini-track role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+      <div class="mini-rail"><div class="mini-fill" data-mini-fill></div></div>
     </div>
   </div>
 
@@ -40,8 +40,7 @@
     const tot = root.querySelector('[data-mini-total]');
     const title = root.querySelector('[data-mini-title]');
     const chapLabel = root.querySelector('[data-mini-chapter]');
-    const iPlay = root.querySelector('[data-mini-icon-play]');
-    const iPause = root.querySelector('[data-mini-icon-pause]');
+    const toggleBtn = root.querySelector('[data-mini-toggle]');
 
     const fmt = (s) => {
       s = Math.max(0, Math.round(s || 0));
@@ -67,6 +66,9 @@
       tot.textContent = fmt(d);
       track.setAttribute('aria-valuemax', String(Math.round(d)));
       track.setAttribute('aria-valuenow', String(Math.round(t)));
+      track.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(d));
+      toggleBtn.dataset.state = audio.paused ? 'paused' : 'playing';
+      toggleBtn.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
 
       let active = null;
       for (const c of meta.chapters) if (c.start <= t) active = c;
@@ -76,10 +78,14 @@
         b.classList.toggle('is-current', !!active && Number(b.dataset.seek) === active.start);
       });
       document.querySelectorAll('[data-page-play]').forEach((b) => {
-        b.dataset.state = (!audio.paused && b.dataset.pagePlay === meta.key) ? 'playing' : 'paused';
+        const playing = !audio.paused && b.dataset.pagePlay === meta.key;
+        b.dataset.state = playing ? 'playing' : 'paused';
+        if (b.dataset.title) b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + b.dataset.title);
       });
       document.querySelectorAll('[data-rate]').forEach((b) => {
-        b.classList.toggle('is-current', Number(b.dataset.rate) === audio.playbackRate);
+        const on = Number(b.dataset.rate) === audio.playbackRate;
+        b.classList.toggle('is-current', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       const rs = document.querySelector('[data-resume]');
       if (rs && !audio.paused && rs.dataset.key === meta.key) rs.hidden = true;
@@ -115,18 +121,25 @@
     root.querySelector('[data-mini-close]').addEventListener('click', () => {
       audio.pause(); save(); root.removeAttribute('data-active');
     });
-    track.addEventListener('click', (e) => {
+    // Click or drag anywhere on the (tall) track to seek.
+    const seekAt = (x) => {
       const r = track.getBoundingClientRect();
       const d = audio.duration || meta.seconds || 0;
-      if (d) window.TGB.seek(((e.clientX - r.left) / r.width) * d);
+      if (d && r.width) window.TGB.seek(Math.min(1, Math.max(0, (x - r.left) / r.width)) * d);
+    };
+    track.addEventListener('pointerdown', (e) => {
+      track.setPointerCapture(e.pointerId); seekAt(e.clientX);
+      const move = (ev) => seekAt(ev.clientX);
+      const up = () => { track.removeEventListener('pointermove', move); track.removeEventListener('pointerup', up); track.removeEventListener('pointercancel', up); };
+      track.addEventListener('pointermove', move); track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
     });
     track.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { window.TGB.seek(audio.currentTime + 15); e.preventDefault(); }
       if (e.key === 'ArrowLeft') { window.TGB.seek(audio.currentTime - 15); e.preventDefault(); }
     });
 
-    audio.addEventListener('play', () => { iPlay.hidden = true; iPause.hidden = false; paint(); });
-    audio.addEventListener('pause', () => { iPlay.hidden = false; iPause.hidden = true; save(); paint(); });
+    audio.addEventListener('play', paint);
+    audio.addEventListener('pause', () => { save(); paint(); });
     audio.addEventListener('timeupdate', paint);
     audio.addEventListener('loadedmetadata', paint);
 
@@ -187,10 +200,11 @@
             ta.remove();
           }
           const label = b.querySelector('[data-copy-label]');
-          label.textContent = ok ? 'Copied' : url;
-          b.classList.toggle('is-copied', ok);
+          label.textContent = ok ? 'Copied' : "Couldn't copy. Long-press to share: " + url;
+          b.classList.add('is-copied');
+          b.classList.toggle('copy-failed', !ok);
           clearTimeout(b._t);
-          b._t = setTimeout(() => { label.textContent = 'Copy link'; b.classList.remove('is-copied'); }, 2000);
+          b._t = setTimeout(() => { label.textContent = 'Copy link'; b.classList.remove('is-copied', 'copy-failed'); }, ok ? 2000 : 8000);
         });
       });
       document.querySelectorAll('[data-rate]').forEach((b) => {

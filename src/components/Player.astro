@@ -24,22 +24,22 @@ const data = JSON.stringify({
   </div>
 
   <div class="player-row">
-    <button class="btn btn-primary btn-icon play" type="button" data-page-play={guid} data-episode={data} data-state="paused" aria-label={'Play ' + title}>
+    <button class="btn btn-primary btn-icon play" type="button" data-page-play={guid} data-episode={data} data-state="paused" data-title={title} aria-label={'Play ' + title}>
       <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" data-icon-play><polygon points="2,0.5 11,6 2,11.5" fill="currentColor"></polygon></svg>
       <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" data-icon-pause><rect x="2" y="1" width="3" height="10" fill="currentColor"></rect><rect x="7" y="1" width="3" height="10" fill="currentColor"></rect></svg>
     </button>
     <span class="player-meta muted">{duration}</span>
     <div class="rates">
-      <button class="btn btn-ghost rate is-current" type="button" data-rate="1">1×</button>
-      <button class="btn btn-ghost rate" type="button" data-rate="1.25">1.25×</button>
-      <button class="btn btn-ghost rate" type="button" data-rate="1.5">1.5×</button>
+      <button class="btn btn-ghost rate is-current" type="button" data-rate="1" aria-pressed="true" aria-label="Speed 1×">1×</button>
+      <button class="btn btn-ghost rate" type="button" data-rate="1.25" aria-pressed="false" aria-label="Speed 1.25×">1.25×</button>
+      <button class="btn btn-ghost rate" type="button" data-rate="1.5" aria-pressed="false" aria-label="Speed 1.5×">1.5×</button>
     </div>
   </div>
 
   {chapters.length > 0 && (
     <div class="section-head tight">
-      <h6>What we covered</h6><span class="rule"></span>
-      <span class="muted tiny">Tap a time to play it, or copy a link to send someone</span>
+      <h2 class="eyebrow">What we covered</h2><span class="rule"></span>
+      <span class="muted tiny">Pick a time to play it, or copy a link to send someone</span>
     </div>
   )}
 

@@ -29,7 +29,7 @@ const entries = (await getTapes()).map((t) => ({
     </div>
 
     <div class="tapes-count">
-      <span data-tape-count>{entries.length} {entries.length === 1 ? 'record' : 'records'}</span>
+      <span data-tape-count aria-live="polite">{entries.length} {entries.length === 1 ? 'record' : 'records'}</span>
       <span class="rule"></span>
     </div>
 
@@ -44,13 +44,14 @@ const entries = (await getTapes()).map((t) => ({
           <div class="tape" data-search={t.search}>
             <a class="tape-at" href={t.href} title={'Hear it in episode ' + t.episodeNum}>EP {t.episodeNum} · {t.at}</a>
             <span class="tape-main">
-              <a class="tape-title tape-play" href={t.music} target="_blank" rel="noopener">{t.song || t.artist}</a>
+              <a class="tape-title tape-play" href={t.music} target="_blank" rel="noopener">{t.song || t.artist}<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens YouTube in a new tab)</span></a>
               <span class="tape-artist">{t.artist}{t.release ? ' · ' + t.release : ''}</span>
               {t.note && <span class="tape-note">{t.note}</span>}
             </span>
             <span class="tape-by">{t.pickedBy && <span class="tag tag-neutral">{t.pickedBy}</span>}</span>
           </div>
         ))}
+        <p class="tapes-none" data-tape-none hidden>Nothing matches that. <button type="button" data-tape-clear>Clear the search</button></p>
       </div>
     )}
 
@@ -74,6 +75,11 @@ const entries = (await getTapes()).map((t) => ({
         if (hit) n++;
       });
       count.textContent = n + (n === 1 ? ' record' : ' records');
+      const none = document.querySelector('[data-tape-none]');
+      if (none) none.hidden = n > 0;
+    });
+    document.querySelector('[data-tape-clear]')?.addEventListener('click', () => {
+      input.value = ''; input.dispatchEvent(new Event('input')); input.focus();
     });
   }
   };

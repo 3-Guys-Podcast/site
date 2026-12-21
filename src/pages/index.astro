@@ -68,7 +68,7 @@ const jsonld = {
       <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
       {startHere.length > 0 && <a class="home-new" href="#start-here">New here? Start here ↓</a>}
       <article class="latest card elev-sm">
-        <span class="card-kicker">Latest · Episode {latest.num} · {latest.dateLabel} · {latest.duration}</span>
+        <span class="card-kicker">Latest · Episode {latest.num} · {latest.dateLabel}</span>
         <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
         <p class="latest-teaser">{teaser}</p>
         <Player episode={{ ...latest, chapters: [] }} />
@@ -82,7 +82,7 @@ const jsonld = {
       </div>
     </div>
     <aside class="hero-side">
-      <img class="cover" src="/img/cover.jpg" alt="3 Guys in a Basement cover art">
+      <img class="cover" src="/img/cover-800.webp" srcset="/img/cover-480.webp 480w, /img/cover-800.webp 800w, /img/cover-1280.webp 1280w" sizes="(max-width: 900px) 160px, 300px" width="800" height="800" alt="3 Guys in a Basement cover art">
     </aside>
   </section>
 
@@ -100,12 +100,11 @@ const jsonld = {
           </li>
         ))}
       </ol>
-      </div>
     </section>
   )}
 
   <section class="band home-doors">
-    <h6>Around the basement</h6>
+    <h2 class="eyebrow">Around the basement</h2>
     <div class="cards">
       {place && (
         <a class="card elev-sm" href="/where-we-eat/">
@@ -136,7 +135,7 @@ const jsonld = {
 
   <section class="pad">
     <div class="section-head">
-      <h6>Earlier episodes</h6><span class="rule"></span>
+      <h2 class="eyebrow">Earlier episodes</h2><span class="rule"></span>
       <a class="btn btn-ghost" href="/episodes/">All episodes →</a>
     </div>
     <div class="earlier">
@@ -152,7 +151,7 @@ const jsonld = {
   </section>
 
   <section class="band home-submit">
-    <h6>Give Us Homework</h6>
+    <h2 class="eyebrow">Give Us Homework</h2>
     <p>Every episode ends with an assignment we give ourselves. Send us one, or a question for the table, and we might take it on.</p>
     <a class="btn btn-primary" href="/submit/">Send us one →</a>
   </section>
