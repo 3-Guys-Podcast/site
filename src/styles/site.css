@@ -141,7 +141,9 @@ h1 a:hover { color: var(--color-accent-hover); }
 }
 
 /* Home: the show is the subject; the latest episode is one compact block. */
-.home-title { font-size: 3rem; margin: 0 0 var(--space-4); }
+/* Home title in the cover's poster face (Bebas Neue, picked by Chris 2026-12-21), sized to its column so it stays on one line. */
+.hero-main { container-type: inline-size; }
+.home-title { font-size: min(5rem, 100cqi / 8.6); line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; margin: 0 0 var(--space-6); }
 .home-subscribe { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; margin-top: var(--space-6); }
 .home-hero .latest { margin-top: var(--space-6); }
 .latest { padding: var(--space-6); gap: var(--space-3); }
@@ -158,7 +160,6 @@ h1 a:hover { color: var(--color-accent-hover); }
   .home-hero .cover { max-width: 160px; }
 }
 @media (max-width: 680px) {
-  .home-title { font-size: 2.25rem; }
   .latest { padding: var(--space-4); }
   .latest-title { font-size: 1.625rem; }
   .home-subscribe .btn { min-height: 44px; }
@@ -170,7 +171,7 @@ h1 a:hover { color: var(--color-accent-hover); }
 
 /* Home: Start here, a three-track listening list for a first-time listener. */
 .start-here { scroll-margin-top: var(--space-6); }
-.start-title { font-size: 1.75rem; margin: 0 0 var(--space-2); color: var(--color-text); }
+.start-title { font-size: 2.25rem; margin: 0 0 var(--space-2); color: var(--color-text); }
 .start-lead { margin: 0 0 var(--space-4); opacity: 0.85; }
 .home-new { display: inline-flex; align-items: center; margin-top: var(--space-3); color: var(--color-accent); font-weight: 600; text-decoration: none; }
 .home-new:hover { color: var(--color-accent-hover); }

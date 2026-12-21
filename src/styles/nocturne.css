@@ -60,6 +60,7 @@
   --font-heading: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-heading-weight: 500;
   --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-display: "Bebas Neue", "Inter Variable", system-ui, sans-serif;
 
   --space-1: 2.8px;
   --space-2: 5.6px;
@@ -100,7 +101,9 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading); font-weight: var(--font-heading-weight);
   line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
 }
-h1 { font-size: 2.625rem; }
+h1 { font-size: 3.25rem; }
+@media (max-width: 680px) { h1 { font-size: 2.5rem; } .home-title { font-size: min(5rem, 100cqi / 8.6); } }
+h1, .start-title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.95; }
 h2 { font-size: 2rem; }
 h3 { font-size: 1.5625rem; }
 h4 { font-size: 1.25rem; }
