@@ -12,6 +12,7 @@
       <a class="mini-title" href="/" data-mini-title>Nothing playing</a>
       <span class="mini-chapter" data-mini-chapter></span>
     </div>
+    <p class="mini-status" data-mini-status role="status" hidden></p>
     <div class="mini-track" data-mini-track role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
       <div class="mini-rail"><div class="mini-fill" data-mini-fill></div></div>
     </div>
@@ -41,6 +42,11 @@
     const title = root.querySelector('[data-mini-title]');
     const chapLabel = root.querySelector('[data-mini-chapter]');
     const toggleBtn = root.querySelector('[data-mini-toggle]');
+    const status = root.querySelector('[data-mini-status]');
+    const say = (html) => { status.innerHTML = html; status.hidden = !html; };
+    const failed = () => say('Couldn’t load the episode. <button type="button" data-mini-retry>Try again</button>, or listen on <a href="https://podcasts.apple.com/us/podcast/3-guys-in-a-basement/id1896705002">Apple Podcasts</a> or <a href="https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy">Spotify</a>.');
+    // A refused autoplay is normal (the page offers a Play button); anything else is a real failure.
+    const tryPlay = () => audio.play().catch((e) => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') failed(); });
 
     const fmt = (s) => {
       s = Math.max(0, Math.round(s || 0));
@@ -78,6 +84,8 @@
         b.classList.toggle('is-current', !!active && Number(b.dataset.seek) === active.start);
       });
       document.querySelectorAll('[data-page-play]').forEach((b) => {
+        const pm = b.closest('.player-row')?.querySelector('[data-player-meta]');
+        if (pm) pm.textContent = b.dataset.pagePlay === meta.key && t > 0 ? fmt(t) + ' / ' + fmt(audio.duration || meta.seconds || 0) : pm.dataset.length;
         const playing = !audio.paused && b.dataset.pagePlay === meta.key;
         b.dataset.state = playing ? 'playing' : 'paused';
         if (b.dataset.title) b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + b.dataset.title);
@@ -107,10 +115,11 @@
         } else if (at != null) {
           audio.currentTime = at;
         }
-        if (autoplay !== false) audio.play().catch(() => {});
+        say('');
+        if (autoplay !== false) tryPlay();
         paint();
       },
-      toggle() { audio.paused ? audio.play().catch(() => {}) : audio.pause(); },
+      toggle() { if (audio.paused) { say(''); tryPlay(); } else audio.pause(); },
       seek(t) { audio.currentTime = t; paint(); },
       rate(r) { audio.playbackRate = r; audio.defaultPlaybackRate = r; paint(); },
       get key() { return meta.key; },
@@ -139,6 +148,10 @@
     });
 
     audio.addEventListener('play', paint);
+    audio.addEventListener('waiting', () => { if (!audio.paused) say('Loading…'); });
+    audio.addEventListener('playing', () => say(''));
+    audio.addEventListener('error', () => { if (audio.getAttribute('src')) failed(); paint(); });
+    status.addEventListener('click', (e) => { if (e.target.closest('[data-mini-retry]')) { say(''); audio.load(); tryPlay(); } });
     audio.addEventListener('pause', () => { save(); paint(); });
     audio.addEventListener('timeupdate', paint);
     audio.addEventListener('loadedmetadata', paint);
@@ -225,7 +238,10 @@
         resume.dataset.key = d.key;
         let at = '';
         for (const c of d.chapters || []) if (c.start <= t) at = c.title;
-        const line = (firstBind ? 'Someone sent you this moment' : 'Cued up') + (at ? ': ' + at : '');
+        // "Someone sent you this" only when the visitor came from outside the site.
+        let fromSite = false;
+        try { fromSite = new URL(document.referrer).origin === location.origin; } catch {}
+        const line = (firstBind && !fromSite ? 'Someone sent you this moment' : 'Cued up') + (at ? ': ' + at : '');
         resume.querySelector('.resume-text').textContent = /[.?!]$/.test(line) ? line : line + '.';
         resume.querySelector('[data-resume-go]').textContent = 'Play from ' + fmt(t);
         resume.hidden = false;

@@ -24,12 +24,15 @@ const clip = (s, n) => {
 };
 const teaser = teasers[latest.slug] || clip(latest.summary, 240);
 
-const place = places
+// "Around the basement" skips the latest episode when an older pick exists: it already has the card above.
+const places_ = places
   .filter((p) => !p.pending && bySlug.has(p.episode))
   .map((p) => ({ ...p, ep: bySlug.get(p.episode) }))
-  .sort((a, b) => b.ep.date - a.ep.date)[0];
+  .sort((a, b) => b.ep.date - a.ep.date);
+const place = places_.find((p) => p.episode !== latest.slug) || places_[0];
 
-const tape = (await getTapes())[0];
+const tapes = await getTapes();
+const tape = tapes.find((t) => Number(t.episodeNum) !== Number(latest.num)) || tapes[0];
 
 // Start here: three hand-picked moments for a first-time listener. Each opens
 // its episode page at that time. Picked by Chris, 2026-12-16.
@@ -72,7 +75,7 @@ const jsonld = {
   <section class="hero home-hero">
     <div class="hero-top">
       <div class="hero-main">
-        <div class="title-box"><h1 class="home-title">3 Guys in a Basement</h1></div>
+        <div class="title-box"><h1 class="home-title">3 Guys <span class="t2">in a Basement</span></h1></div>
         <p class="lead">Three friends have been having the same long conversations for twenty-some years, so we started recording them in a basement. No set format: dinner somewhere new, the homework we gave ourselves last time, and wherever the night goes from there.</p>
         {startHere.length > 0 && <a class="home-new" href="#start-here">New here? Start here ↓</a>}
       </div>
@@ -84,15 +87,17 @@ const jsonld = {
         <span class="card-kicker">Latest · Episode {latest.num} · {latest.dateLabel}</span>
         <h2 class="latest-title"><a href={'/episodes/' + latest.slug + '/'}>{latest.title}</a></h2>
         <p class="latest-teaser">{teaser}</p>
-        <Player episode={{ ...latest, chapters: [] }} />
-        <a class="btn btn-ghost latest-more" href={'/episodes/' + latest.slug + '/'}>Show notes and chapters →</a>
+        <Player episode={{ ...latest, chapters: [] }} rates={false}>
+          <a class="btn btn-ghost latest-more" href={'/episodes/' + latest.slug + '/'}>Show notes and chapters →</a>
+        </Player>
       </article>
       <div class="home-subscribe">
         <span class="muted tiny">Or follow on</span>
         <a class="btn btn-secondary" href="https://podcasts.apple.com/us/podcast/3-guys-in-a-basement/id1896705002">Apple Podcasts</a>
         <a class="btn btn-secondary" href="https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy">Spotify</a>
-        <a class="btn btn-ghost" href={show.link}>Every other app →</a>
+        <a class="btn btn-ghost" href={show.link}>Other apps →</a>
       </div>
+      <p class="home-noapp muted tiny">No podcast app? Just press play above.</p>
   </section>
 
   {startHere.length > 0 && (

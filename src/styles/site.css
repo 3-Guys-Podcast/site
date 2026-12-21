@@ -21,7 +21,8 @@ h1 a:hover { color: var(--color-accent-hover); }
 .brand span { font-size: 0.875rem; letter-spacing: 0.16em; text-transform: uppercase; }
 .nav-links { display: flex; gap: var(--space-6); align-items: center; margin-left: auto; flex-wrap: wrap; }
 .nav-links a { font-size: 0.875rem; color: var(--color-neutral-400); text-decoration: none; }
-.nav-links a:hover, .nav-links a[aria-current='page'] { color: var(--color-accent); }
+.nav-links a[aria-current='page'] { color: var(--color-accent); }
+@media (hover: hover) { .nav-links a:hover { color: var(--color-accent); } }
 
 .pad { padding: var(--space-8); }
 .hero, .episode { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 380px); gap: var(--space-8); padding: var(--space-8); align-items: start; }
@@ -66,7 +67,7 @@ h1 a:hover { color: var(--color-accent-hover); }
 .prose p { margin: 0 0 var(--space-4); }
 .shownotes { margin-top: var(--space-8); }
 .shownotes h3 { font-size: 1.0625rem; line-height: 1.35; margin: var(--space-6) 0 var(--space-3); }
-.shownotes h3 a { color: var(--color-accent); text-decoration: none; font-variant-numeric: tabular-nums; margin-right: var(--space-2); }
+.shownotes h3 a { color: var(--color-accent); text-decoration: none; font-weight: 700; font-variant-numeric: tabular-nums; margin-right: var(--space-2); }
 .shownotes h3 a:hover { color: var(--color-accent-hover); }
 .shownotes ul { margin: 0 0 var(--space-4); padding-left: 1.2em; }
 .shownotes li { margin: 0 0 var(--space-2); }
@@ -151,12 +152,15 @@ h1 a:hover { color: var(--color-accent-hover); }
 .latest-title a { color: inherit; text-decoration: none; }
 .latest-title a:hover { color: var(--color-accent-hover); }
 .latest-teaser { margin: 0; opacity: 0.85; max-width: 65ch; }
-.latest-more { align-self: flex-start; margin-left: calc(-1 * (var(--space-1) + 1px)); } /* optical: text meets the card's left edge; the hover tint keeps its padding */
+.latest-more { margin-left: var(--space-2); } /* optical: text meets the card's left edge; the hover tint keeps its padding */
 .home-submit .btn { margin-top: var(--space-4); }
 /* Cover beside the title and intro; the latest episode and everything below run the full width (option A, 2026-12-21). */
 .home-hero { display: block; }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: var(--space-8); align-items: center; }
 .home-hero .hero-side { position: static; }
+.hero-top { align-items: stretch; }
+.hero-top .hero-main { display: flex; flex-direction: column; }
+.hero-top .home-new { margin-top: auto; align-self: flex-start; } /* the link sits on the cover's bottom edge (Chris, live mode 2026-12-21) */
 .home-hero .latest { margin-top: var(--space-8); }
 .home-doors .card-body { font-size: 0.8125rem; max-width: none; color: inherit; }
 @media (max-width: 900px) {
@@ -218,3 +222,39 @@ main:focus { outline: none; }
 /* Links inside sentences keep a quiet underline: orange on cream text is only 2.55:1, so color alone would not mark them (WCAG 1.4.1). Standalone links (nav, buttons, cards, chapter times) have none. */
 .prose a, .shownotes li a, .shownotes p a { text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
 .prose a:hover, .shownotes li a:hover, .shownotes p a:hover { text-decoration-color: currentColor; }
+
+/* Critique fixes, 2026-12-21. */
+/* Play leads: bigger, heavier ring. The current speed is an outline, the others quiet gray. */
+.play { width: 44px; height: 44px; border-width: 2px; }
+.rate { color: var(--color-label); }
+.rate.is-current { color: var(--color-accent); background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-accent); border-radius: 999px; }
+/* The latest card's player: no inner box; play, length and show notes on one line. */
+.latest .player-row { background: none; padding: 0; gap: var(--space-4); }
+.latest .player-meta { flex: none; min-width: 0; }
+.home-noapp { margin: var(--space-3) 0 0; }
+/* Footer links: no underline, like every other standalone link. */
+.site-footer a { color: var(--color-accent); text-decoration: none; }
+@media (hover: hover) { .site-footer a:hover { color: var(--color-accent-hover); } }
+/* Phone menu button; hidden on wider screens. */
+.nav-toggle { display: none; }
+@media (max-width: 900px) {
+  .track { flex-direction: column; gap: var(--space-2); }
+  .track-sep { display: none; }
+  .track-hook { display: block; margin-top: 2px; }
+}
+@media (max-width: 680px) {
+  .site-nav { flex-wrap: wrap; }
+  .nav-toggle { display: inline-flex; min-height: 44px; margin-left: auto; }
+  .site-nav .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+  .site-nav.is-open .nav-links { display: flex; }
+  .site-nav .nav-links a { min-height: 44px; font-size: 1rem; border-top: 1px solid var(--color-divider); }
+  /* Title breaks like the cover: 3 GUYS / IN A BASEMENT. */
+  .hero-top .home-title { font-size: min(2.75rem, 100cqi / 5.4); }
+  .home-title .t2 { display: block; white-space: nowrap; }
+  /* Finger-sized targets. */
+  .btn-ghost, .btn-primary { min-height: 44px; }
+  .rate { min-width: 44px; }
+  .latest-title a { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 680px) { .latest-more { margin-left: calc(-1 * var(--space-1)); } } /* wrapped under play: text meets the card edge */

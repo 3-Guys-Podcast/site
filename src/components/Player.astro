@@ -4,8 +4,14 @@
 // Contract: data-episode JSON on the wrapper, data-page-play on the play
 // button, data-seek on chapter rows, data-copy-moment on each row's share
 // button, data-rate on speed buttons.
-const { episode } = Astro.props;
+const { episode, rates = true } = Astro.props;
 const { audio, chapters, duration, seconds, guid, title, slug } = episode;
+// Length in words ("2 hr 28 min"); a bare 2:27:49 reads like a timestamp.
+const lengthLabel = (() => {
+  if (!seconds) return duration;
+  const mins = Math.round(seconds / 60), h = Math.floor(mins / 60), m = mins % 60;
+  return h ? h + ' hr' + (m ? ' ' + m + ' min' : '') : m + ' min';
+})();
 const data = JSON.stringify({
   key: guid,
   src: audio,
@@ -28,12 +34,13 @@ const data = JSON.stringify({
       <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" data-icon-play><polygon points="2,0.5 11,6 2,11.5" fill="currentColor"></polygon></svg>
       <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" data-icon-pause><rect x="2" y="1" width="3" height="10" fill="currentColor"></rect><rect x="7" y="1" width="3" height="10" fill="currentColor"></rect></svg>
     </button>
-    <span class="player-meta muted">{duration}</span>
-    <div class="rates">
+    <span class="player-meta muted" data-player-meta data-length={lengthLabel}>{lengthLabel}</span>
+    {rates && <div class="rates">
       <button class="btn btn-ghost rate is-current" type="button" data-rate="1" aria-pressed="true" aria-label="Speed 1×">1×</button>
       <button class="btn btn-ghost rate" type="button" data-rate="1.25" aria-pressed="false" aria-label="Speed 1.25×">1.25×</button>
       <button class="btn btn-ghost rate" type="button" data-rate="1.5" aria-pressed="false" aria-label="Speed 1.5×">1.5×</button>
-    </div>
+    </div>}
+    <slot />
   </div>
 
   {chapters.length > 0 && (

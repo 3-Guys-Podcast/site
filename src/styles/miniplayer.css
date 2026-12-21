@@ -26,3 +26,7 @@ body:has(.mini[data-active]) { padding-bottom: 84px; }
   .mini-chapter, .mini-times { display: none; }
   body:has(.mini[data-active]) { padding-bottom: 78px; }
 }
+
+/* Loading and failure line (2026-12-21). */
+.mini-status { margin: 0; font-size: 0.75rem; color: var(--color-neutral-100); }
+.mini-status a, .mini-status button { color: var(--color-accent); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }

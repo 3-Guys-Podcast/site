@@ -136,7 +136,7 @@ A dark, warm-leaning palette taken straight off the cover: basement navy, cream 
 Both fonts are served from the site itself; no request goes to Google Fonts.
 
 ### Hierarchy
-- **Home title** (Bebas Neue 400, up to 5rem, line-height 0.9, tracking 0.02em, uppercase): "3 Guys in a Basement" only. Sized to its column (`min(5rem, 100cqi / 8.6)`) so it always stays on one line.
+- **Home title** (Bebas Neue 400, up to 5rem, line-height 0.9, tracking 0.02em, uppercase): "3 Guys in a Basement" only. Sized to its column (`min(5rem, 100cqi / 8.6)`) so it stays on one line on desktop and tablet; on phones it breaks like the cover, "3 GUYS / IN A BASEMENT".
 - **Display** (Bebas Neue 400, 3.25rem; 2.5rem under 680px; line-height 0.95, tracking 0.02em, uppercase): every page title (h1) and "Start here".
 - **Headline** (Inter 500, 2rem, line-height 1.12, tracking -0.015em): section headings (h2).
 - **Title** (Inter 500, 1.0625rem, line-height 1.2): card titles and episode names in lists.
@@ -151,9 +151,9 @@ Both fonts are served from the site itself; no request goes to Google Fonts.
 
 ## Layout
 
-A single full-width column with generous side padding (22.4px), no centered max-width container. Pages with a cover use a two-column grid: content on the left, cover on the right (home: `1.6fr / 300px`; episode and About: `1.35fr / 380px`).
+A single full-width column with generous side padding (22.4px), no centered max-width container. Pages with a cover put it on the right. Home: the cover (300px) sits beside the title and intro only, the title on its top edge and "New here? Start here" on its bottom edge; the latest episode and everything below run full width, so no empty column opens up. Episode and About: a two-column grid, `1.35fr / 380px`.
 
-- **Breakpoints:** 900px (two columns stack; the cover shrinks to 160px on home and 320px elsewhere) and 680px (phone: the home cover hides, the episode list drops its date and length, tap targets grow to 44px).
+- **Breakpoints:** 900px (two columns stack; the home cover shrinks to 200px and stays beside the title; 320px elsewhere) and 680px (phone: a 96px home cover beside a two-line title, the nav folds behind a Menu button, the episode list drops its date and length, tap targets grow to 44px).
 - **Grids:** cards `repeat(auto-fit, minmax(240px, 1fr))`; hosts `repeat(auto-fit, minmax(200px, 1fr))`; episode rows `64px / 1fr / 120px / 90px`.
 - **Spacing rhythm:** a 2.8px base (2.8, 5.6, 8.4, 11.2, 16.8, 22.4). Sections sit 22.4px apart; items inside a section 16.8px.
 - **Measure:** reading text is capped at 65ch.
@@ -171,7 +171,7 @@ Mostly flat with tonal layering: Basement Navy is the floor, Panel Navy sits one
 
 ## Shapes
 
-Gently rounded and consistent: 8px on cards, buttons, inputs and the cover; 6px on the current-rate pill; 14px on dialogs; 4px for small details. Round shapes are reserved for the play buttons and the chapter dot. Dividers are 1px Rule Navy; freestanding rules may fade out at both ends.
+Gently rounded and consistent: 8px on cards, buttons, inputs and the cover; 14px on dialogs; 4px for small details. Round shapes are reserved for the play buttons and the chapter dot. Dividers are 1px Rule Navy; freestanding rules may fade out at both ends.
 
 ## Components
 
@@ -183,7 +183,7 @@ Outlined, never filled.
 - **Disabled**: 45% opacity. **Focus**: 2px Bulb Orange ring, 2px offset.
 
 ### Playback rate (chips)
-Small 12px text buttons ("1×", "1.25×", "1.5×") in Bulb Orange. The current rate is a filled orange pill with navy text, and carries `aria-pressed`.
+Small 12px text buttons ("1×", "1.25×", "1.5×") in Label Gray. The current rate is an outlined Bulb Orange pill, and carries `aria-pressed`. Speed buttons live on the episode page; the home card leaves them out, so play leads. The play button is 44px with a 2px ring.
 
 ### Cards
 Panel Navy, 8px radius, a hairline outline. Anatomy: an uppercase Label Gray kicker, an Inter 500 title, a short blurb, and a metadata line in Label Gray. The whole card is the link.
@@ -192,7 +192,7 @@ Panel Navy, 8px radius, a hairline outline. Anatomy: an uppercase Label Gray kic
 Panel Navy fill, 1px Rule Navy border, 8px radius, 36px tall, 14px text, Label Gray placeholder. Hover lightens the border; focus turns it Bulb Orange. Errors are announced (`role="alert"`) in orange.
 
 ### Navigation
-A plain row: the cover thumbnail and "3 GUYS IN A BASEMENT" wordmark on the left, text links on the right in Cream at 14px. Hover and the current page turn Bulb Orange. On phones the links wrap under the wordmark.
+A plain row: the cover thumbnail and "3 GUYS IN A BASEMENT" wordmark on the left (it is the link home; there is no Home item), text links on the right in Label Gray at 14px. The current page, and hover on devices with a pointer, turn Bulb Orange. On phones a Menu button opens the links as a 44px-per-row list.
 
 ### Episode rows
 A four-column grid (number, title and teaser, date, length) with a hairline under each row. The number is Label Gray in tabular figures. Hover tints the row Panel Navy.
@@ -208,7 +208,9 @@ A bar fixed to the bottom of the screen, hidden until something plays, and kept 
 ### Do:
 - **Do** keep Bulb Orange (#f86a26) for things that can be tapped or clicked.
 - **Do** set page titles in Bebas Neue, uppercase, and everything else in Inter.
-- **Do** keep the home title on one line at every width.
+- **Do** keep the home title on one line on desktop and tablet; on phones break it "3 GUYS / IN A BASEMENT".
+- **Do** leave underlines off standalone links (nav, buttons, cards, chapter times, footer). Only links inside running sentences keep a faint underline, because orange on cream text is 2.55:1 (WCAG 1.4.1). Chapter times in show notes are bold instead.
+- **Don't** repeat the latest episode in "Around the basement" when an older pick exists.
 - **Do** use Cream or Light Teal (#a9e3ea) for text on Band Teal (#10333f).
 - **Do** run every local image through Astro's image component, so it ships as AVIF or WebP at the size it is shown.
 - **Do** keep text at 12px or larger, and tap targets at 44px or larger on phones.

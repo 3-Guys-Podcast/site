@@ -17,7 +17,6 @@ const site = '3 Guys in a Basement';
 const full = title ? title + ' | ' + site : site;
 const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
 const nav = [
-  { href: '/', label: 'Home', key: 'home' },
   { href: '/episodes/', label: 'Episodes', key: 'episodes' },
   { href: '/basement-tapes/', label: 'Basement Tapes', key: 'tapes' },
   { href: '/where-we-eat/', label: 'Where We Eat', key: 'eat' },
@@ -55,7 +54,8 @@ const nav = [
       <Image src={cover} alt="" width={34} height={34} densities={[1, 2, 3]} format="webp" loading="eager" />
       <span>3 Guys in a Basement</span>
     </a>
-    <nav class="nav-links">
+    <button class="btn btn-secondary nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
+    <nav class="nav-links" id="site-nav-links" aria-label="Main">
       {nav.map((n) => (
         <a href={n.href} aria-current={page === n.key ? 'page' : undefined}>{n.label}</a>
       ))}
@@ -67,11 +67,23 @@ const nav = [
   <footer class="site-footer">
     <span class="mark"></span>
     <span>3guys.chat</span>
-    <a href="https://feed.podbean.com/ThreeGuysBasement/feed.xml">RSS</a>
+    <a href="https://feed.podbean.com/ThreeGuysBasement/feed.xml">Podcast feed (RSS)</a>
     <a href="mailto:info@3guys.chat">info@3guys.chat</a>
     <span class="spacer"></span>
     <span>Three Guys Radio · Chicago suburbs</span>
   </footer>
   <MiniPlayer />
+  <script>
+    // Phone menu. Bound once on the document, so it keeps working after page swaps.
+    const setOpen = (b, open) => { b.setAttribute('aria-expanded', String(open)); b.closest('.site-nav')?.classList.toggle('is-open', open); };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.nav-toggle');
+      if (b) setOpen(b, b.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', (e) => {
+      const b = document.querySelector('.nav-toggle[aria-expanded="true"]');
+      if (e.key === 'Escape' && b) { setOpen(b, false); b.focus(); }
+    });
+  </script>
 </body>
 </html>
