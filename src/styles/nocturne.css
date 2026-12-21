@@ -97,6 +97,8 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-headi
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-size: 0.9375rem; line-height: 1.55; font-weight: 400; }
+p, dd, figcaption, blockquote { text-wrap: pretty; }
+li, .card .card-body, .lead { text-wrap: balance; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading); font-weight: var(--font-heading-weight);
   line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);

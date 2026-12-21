@@ -30,7 +30,7 @@ const hosts = [
       {hosts.map((h) => (
         <div class="host">
           <Picture src={h.img} formats={['avif', 'webp']} widths={[320, 480, 800]} sizes="(max-width: 680px) 100vw, 400px" alt={h.name} />
-          <h4>{h.name}</h4>
+          <h3 class="host-name">{h.name}</h3>
           <p class="muted">{h.bio}</p>
         </div>
       ))}
