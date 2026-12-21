@@ -151,7 +151,7 @@ h1 a:hover { color: var(--color-accent-hover); }
 .latest-title a { color: inherit; text-decoration: none; }
 .latest-title a:hover { color: var(--color-accent-hover); }
 .latest-teaser { margin: 0; opacity: 0.85; max-width: 65ch; }
-.latest-more { align-self: flex-start; }
+.latest-more { align-self: flex-start; margin-left: calc(-1 * (var(--space-1) + 1px)); } /* optical: text meets the card's left edge; the hover tint keeps its padding */
 .home-submit .btn { margin-top: var(--space-4); }
 .home-hero { align-items: start; grid-template-columns: minmax(0, 1.6fr) minmax(0, 300px); }
 .home-doors .card-body { font-size: 0.8125rem; max-width: none; color: inherit; }
