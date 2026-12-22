@@ -11,6 +11,9 @@ import { ViewTransitions as ClientRouter } from 'astro:transitions';
 import MiniPlayer from '../components/MiniPlayer.astro';
 import { Image } from 'astro:assets';
 import cover from '../assets/cover.jpg';
+// The two fonts the first screen needs, preloaded so they load beside the page, not after it.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import bebasLatin from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
 
 const { title, description, image = '/img/cover.jpg', page = '', jsonld = null, noindex = false } = Astro.props;
 const site = '3 Guys in a Basement';
@@ -33,6 +36,8 @@ const nav = [
   <title>{full}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={url}>
+  <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={bebasLatin} as="font" type="font/woff2" crossorigin>
   {noindex && <meta name="robots" content="noindex">}
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
