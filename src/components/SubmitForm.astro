@@ -82,6 +82,7 @@ const { endpoint } = Astro.props;
           headers: { Accept: 'application/json' },
         });
         if (!res.ok) throw new Error('Formspree returned ' + res.status);
+        window.rampify?.trackConversion({ label: 'contact' });
 
         const name = (form.querySelector('[name="name"]').value || '').trim();
         if (name) msg.textContent = 'Thanks, ' + name + '. It\'s in front of all three of us now. If we use it on the show, we\'ll say who sent it, unless you\'d rather we didn\'t. Just say so and we won\'t.';
