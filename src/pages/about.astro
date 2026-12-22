@@ -8,13 +8,21 @@ import Base from '../layouts/Base.astro';
 import { getShow } from '../lib/feed.js';
 
 const show = await getShow();
+const site = Astro.site ? Astro.site.href : 'https://3guys.chat/';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About 3 Guys in a Basement',
+  url: new URL('/about/', site).href,
+  mainEntity: { '@type': 'PodcastSeries', '@id': new URL('/#podcast', site).href, name: '3 Guys in a Basement', url: site },
+};
 const hosts = [
   { name: 'Clint', img: hostClint, bio: 'Summers in Nestor Falls, Ontario, a standing fishing bet, and two German shorthaired pointers who steal things.' },
   { name: 'Chris', img: hostChris, bio: "Chris spent three decades on ambulances and fire engines, then decided the sane next move was going back to school for nursing at an age when most people are counting down to retirement. He's the one on the show who signs up for the field trip, reads the book nobody assigned, and reports back whether it was worth it. He lives in the Chicago suburbs with two dogs who have opinions about his study schedule." },
   { name: 'Nick', img: hostNick, bio: 'Married to Pepper. Went to the U.P. and found a restaurant that feeds bears outside the dining room window.' },
 ];
 ---
-<Base title="About" description="Meet Clint, Chris and Nick, friends for twenty-some years who record long, wandering conversations in a basement, plus the guests who have joined them." page="about">
+<Base title="About" description="Meet Clint, Chris and Nick, friends for twenty-some years who record long, wandering conversations in a basement, plus the guests who have joined them." page="about" jsonld={jsonld}>
   <section class="hero">
     <div class="hero-main">
       <h1>Three friends, a basement, and a record button</h1>

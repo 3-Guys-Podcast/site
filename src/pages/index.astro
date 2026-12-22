@@ -56,9 +56,10 @@ const post = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date - a.data.date)[0];
 
 const site = Astro.site ? Astro.site.href : 'https://3guys.chat/';
-const jsonld = {
+const jsonld = [{
   '@context': 'https://schema.org',
   '@type': 'PodcastSeries',
+  '@id': new URL('/#podcast', site).href,
   name: '3 Guys in a Basement',
   url: site,
   description: show.description,
@@ -69,7 +70,13 @@ const jsonld = {
     'https://open.spotify.com/show/033hMsXbqiW5TlSUkYTVgy',
     'https://ThreeGuysBasement.podbean.com',
   ],
-};
+}, {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '3 Guys in a Basement',
+  alternateName: '3guys.chat',
+  url: site,
+}];
 ---
 <Base title="" description="Three friends of twenty-some years hit record in a basement: dinner somewhere new, the homework we gave ourselves, and wherever the night goes." page="home" jsonld={jsonld}>
   <section class="hero home-hero">

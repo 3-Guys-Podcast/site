@@ -4,8 +4,22 @@ import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date - a.data.date);
+
+const site = Astro.site ? Astro.site.href : 'https://3guys.chat/';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: '3 Guys in a Basement blog',
+  url: new URL('/blog/', site).href,
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    datePublished: p.data.date.toISOString().slice(0, 10),
+    url: new URL('/blog/' + p.slug + '/', site).href,
+  })),
+};
 ---
-<Base title="Blog" description="Things that didn't fit in an episode." page="blog">
+<Base title="Blog" description="Things that didn't fit in an episode. Notes from three longtime friends who record long conversations in a basement, starting with why we hit record." page="blog" jsonld={jsonld}>
   <section class="pad">
     <h1>Blog</h1>
     <p class="lead narrow">Things that didn't fit in an episode, or wouldn't stop after one.</p>
