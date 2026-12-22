@@ -1,5 +1,6 @@
 ---
 title: "No One Asked Us to Do This (So Here's Why We Did)"
+seoTitle: "No One Asked Us to Do This"
 summary: "Five episodes in, a first post on why three regular guys started recording the conversations they'd been having for twenty years."
 date: 2026-09-22
 author: Chris

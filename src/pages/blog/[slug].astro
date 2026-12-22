@@ -23,7 +23,7 @@ const jsonld = {
   isPartOf: { '@type': 'Blog', name: '3 Guys in a Basement blog', url: new URL('/blog/', site).href },
 };
 ---
-<Base title={post.data.title} description={post.data.summary || ''} page="blog" jsonld={jsonld}>
+<Base title={post.data.seoTitle || post.data.title} description={post.data.summary || ''} page="blog" jsonld={jsonld}>
   <article class="pad post">
     <span class="muted tiny">{post.data.date.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
     <h1>{post.data.title}</h1>

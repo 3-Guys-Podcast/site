@@ -4,6 +4,8 @@ const blog = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    // Shorter browser-tab and search title when the headline runs past ~60 characters with the site name.
+    seoTitle: z.string().optional(),
     date: z.date(),
     summary: z.string().optional(),
     author: z.string().optional(),
