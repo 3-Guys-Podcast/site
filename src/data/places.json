@@ -1,5 +1,45 @@
 [
   {
+    "name": "Tapa La Luna",
+    "town": "DeKalb",
+    "address": "226 E Lincoln Hwy, DeKalb, IL",
+    "kind": "World tapas and wine",
+    "url": "https://www.tapalaluna.net/",
+    "episode": "",
+    "date": "2026-12-22",
+    "seconds": 0,
+    "intro": "No microphones this time, just dinner in downtown DeKalb with a live jazz band in the front window. Tom, our Episode 7 guest, was on keys with the band, and after dinner Clint sat in for a few tunes.",
+    "ordered": [
+      {
+        "who": "Chris",
+        "what": "The Chipotle Chicken Panini"
+      },
+      {
+        "who": "Nick",
+        "what": "The Blue Cheese Tenderloin"
+      },
+      {
+        "who": "Clint",
+        "what": "The Bacon Onion Jam and Gochujang Chicken Sliders"
+      }
+    ],
+    "verdicts": [
+      {
+        "who": "Chris",
+        "said": "A fantastic panini."
+      },
+      {
+        "who": "Nick",
+        "said": "Cooked just right, with great beef flavor."
+      },
+      {
+        "who": "Clint",
+        "said": "Really delicious, both kinds."
+      }
+    ],
+    "pending": false
+  },
+  {
     "name": "Allegory",
     "town": "Naperville",
     "address": "224 S Main St, Naperville, IL",

@@ -1,6 +1,7 @@
 ---
 // Where We Eat. One entry per place, from src/data/places.json. An entry shows
-// once its episode is in the feed and it is not marked pending.
+// once its episode is in the feed and it is not marked pending. An entry with no
+// episode is a night out off the mic: it carries its own date instead.
 import Base from '../layouts/Base.astro';
 import { getShow } from '../lib/feed.js';
 import places from '../data/places.json';
@@ -8,13 +9,19 @@ import places from '../data/places.json';
 const show = await getShow();
 const bySlug = new Map(show.episodes.map((ep) => [ep.slug, ep]));
 
+const offMic = (p) => !p.episode && p.date;
 const entries = places
-  .filter((p) => !p.pending && bySlug.has(p.episode))
+  .filter((p) => !p.pending && (bySlug.has(p.episode) || offMic(p)))
   .map((p) => {
+    if (offMic(p)) {
+      const when = new Date(p.date + 'T12:00:00');
+      const label = when.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      return { ...p, ep: null, when, label };
+    }
     const ep = bySlug.get(p.episode);
-    return { ...p, ep, href: '/episodes/' + ep.slug + '/?t=' + p.seconds };
+    return { ...p, ep, when: ep.date, href: '/episodes/' + ep.slug + '/?t=' + p.seconds };
   })
-  .sort((a, b) => b.ep.date - a.ep.date);
+  .sort((a, b) => b.when - a.when);
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -33,7 +40,7 @@ const jsonld = {
   })),
 };
 ---
-<Base title="Where We Eat" description="Where the three of us eat before we hit record: Vietnamese, Uzbek and farm-to-table spots around Naperville and Aurora, what we ordered and what we thought." page="eat" jsonld={jsonld}>
+<Base title="Where We Eat" description="Where the three of us eat before we hit record: Vietnamese, Uzbek and farm-to-table spots around Naperville, Aurora and DeKalb, what we ordered and what we thought." page="eat" jsonld={jsonld}>
   <section class="pad places">
     <h1>Where We Eat</h1>
     <p class="lead">Lately our episodes start with dinner out in the Chicago suburbs. Here's where we went, what we ordered, and what we thought.</p>
@@ -45,7 +52,7 @@ const jsonld = {
         <div class="kicker"><span>{p.kind} · {p.town}</span></div>
         <h2>{p.name}</h2>
         <p class="place-links">
-          <a href={p.href}>Episode {p.ep.number}: {p.ep.title}</a>
+          {p.ep ? <a href={p.href}>Episode {p.ep.number}: {p.ep.title}</a> : <span>Off the mic · {p.label}</span>}
           {p.url && <span class="muted">·</span>}
           {p.url && <a href={p.url}>Their website</a>}
         </p>
